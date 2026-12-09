@@ -12,4 +12,10 @@ jobs:
         run: sed -i "s#const RADAR_DEFAULT='';#const RADAR_DEFAULT='https://raw.githubusercontent.com/${{ github.repository }}/radar/';#" index.html && grep -q "raw.githubusercontent.com" index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }
-      - uses: actions/deploy-pages@v4
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # GitHub's deploy step is sometimes flaky; try once more
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
