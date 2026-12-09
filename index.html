@@ -826,6 +826,17 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
 .tools{display:flex;gap:8px;margin-bottom:12px}.tools .btn{width:auto;flex:1;min-height:44px}
 .lpin{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px "Red Hat Display",sans-serif;border:3px solid #0b2545;background:#fff;color:#0b2545;box-shadow:0 2px 6px #0005}
 .lpin.s{background:#0b2545;color:#fff}.lpin.e{background:#ffb703;color:#1b1300}
+.lpin.v{width:22px;height:22px;font-size:11px;border-width:2px}
+.leaflet-tooltip.plbl{font:700 13px "Red Hat Text",sans-serif;padding:3px 8px;border-radius:8px;border:2px solid #0b2545;background:#fff;color:#0b2545;box-shadow:0 2px 6px #0004}
+.leaflet-tooltip.plbl.e{background:#ffb703;color:#1b1300}
+.leaflet-tooltip.plbl::before{display:none}
+.stop .cap{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:0 0 2px 2px}
+.rends{list-style:none;margin:0 0 12px;padding:0}
+.rends li{display:flex;align-items:center;gap:10px;padding:4px 0}
+.rends .pin{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px "Red Hat Display",sans-serif;border:3px solid #0b2545}
+.rends .pin.s{background:#0b2545;color:#fff}.rends .pin.e{background:#ffb703;color:#1b1300}
+.rends small{display:block;font-size:12px;font-weight:700;color:var(--mute);line-height:1.2}
+.rends span{line-height:1.3}
 </style>
 <section class="view" id="v-edit">
  <div class="seg mode" id="edMode"><button data-v="list" data-t="modeList"></button><button data-v="map" data-t="modeMap"></button></div>
@@ -891,6 +902,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
   <button class="btn ghost" id="revBtn" data-t="ret"></button>
   <button class="btn ghost" id="refBtn" data-t="refresh"></button>
  </div>
+ <ul class="rends" id="rEnds"></ul>
  <div class="spd" id="spdRow" role="group"></div>
  <div class="card cust" id="custPanel" hidden>
   <h3 style="font-size:16px;margin-bottom:8px" data-t="customSpeed"></h3>
@@ -920,7 +932,7 @@ const TX={
 en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New route',speed:'My cycling speed',speeds:'My speeds',speedsSub:'Shortcuts on the route screen. New routes start with the top one.',addPreset:'+ Add speed',presetName:'Name',icon:'Change icon',pickIcon:'Choose an icon',custom:'Custom',customSpeed:'Own speed for this route',usedBy:'Used by: {r}. Changes apply there too.',delSure:'Remove “{n}”?',delUsed:'{r} will keep {k} km/h as its own speed.',cancel:'Cancel',lastOne:'Keep at least one speed.',newPreset:'New',slower:'Slower',faster:'Faster',kmh:'km/h',
  src:'Rain forecast from',srcSub:'KNMI radar: 5-minute steps, sharpest for the next 2 hours. The weather models use 15-minute steps.',cb:'Crosses on the map',cbSub:'Marks rainy parts of the route with ×, for colourblind use',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · addresses & map: PDOK',from:'From',to:'To',addrPh:'Street and number, or postcode',
- find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
+ find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
  c0:'Dry',c1:'Light rain',c2:'Moderate rain',c3:'Heavy rain',c4:'Downpour',
  w0:'Dry',h0:'You stay dry',w1:'Drops',h1:'A few drops',w2:'Wet',h2:'You get wet',w3:'Soaked',h3:'Natpak!',
  minAt:'{m} min at {s} km/h',aboutMin:'about {m} minutes at {s} km/h',del:'Delete route',sure:'Delete?',
@@ -934,7 +946,7 @@ en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New rout
 nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',pickIcon:'Kies een icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
  src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · adressen & kaart: PDOK',from:'Van',to:'Naar',addrPh:'Straat en huisnummer, of postcode',
- find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
+ find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
  c0:'Droog',c1:'Lichte regen',c2:'Matige regen',c3:'Zware regen',c4:'Hoosbui',
  w0:'Droog',h0:'Je blijft droog',w1:'Spatjes',h1:'Een paar druppels',w2:'Nat',h2:'Je wordt nat',w3:'Doorweekt',h3:'Natpak!',
  minAt:'{m} min op {s} km/u',aboutMin:'ongeveer {m} minuten op {s} km/u',del:'Route verwijderen',sure:'Verwijderen?',
@@ -1169,7 +1181,7 @@ function renderEditor(){
  $('#undoBtn').disabled=!ed.hist.length;
  const n=ed.stops.length;
  $('#stops').innerHTML=ed.stops.map((st,i)=>`<li class="stop" data-i="${i}"><span class="pin ${pinCls(i)}">${LET(i)}</span>
-  <div class="field"><input autocomplete="off" aria-label="${LET(i)}" placeholder="${esc(T(i===0?'startPh':i===n-1?'endPh':'viaPh'))}" value="${esc(st?st.label||short(st):'')}"><div class="sug" hidden></div></div>
+  <div class="field">${i===0||i===n-1?`<span class="cap">${T(i===0?'startLbl':'endLbl')}</span>`:''}<input autocomplete="off" aria-label="${LET(i)}" placeholder="${esc(T(i===0?'startPh':i===n-1?'endPh':'viaPh'))}" value="${esc(st?st.label||short(st):'')}"><div class="sug" hidden></div></div>
   <button class="ib" data-up="${i}" aria-label="${T('up')}" ${i===0?'disabled':''}>↑</button><button class="ib" data-down="${i}" aria-label="${T('down')}" ${i===n-1?'disabled':''}>↓</button>
   <button class="ib" data-rm="${i}" aria-label="${T('remove')}" ${n<=2?'disabled':''}>✕</button></li>`).join('');
  document.querySelectorAll('#stops .stop').forEach(li=>wireStop(li,+li.dataset.i));
@@ -1211,7 +1223,6 @@ function reroute(){
   renderSummary();if(ed.mode==='map')drawEditMap();else{$('#newMap').hidden=!ed.coords;if(ed.coords)drawMap('newMap',ed.coords,[{ll:ed.coords,color:'#0b2545'}],ed.stops)}
  },150)}
 // map mode
-function pinIcon(i){return L.divIcon({className:'',iconSize:[28,28],iconAnchor:[14,14],html:`<div class="lpin ${pinCls(i)}">${LET(i)}</div>`})}
 function drawEditMap(){
  let m=maps.edMap;
  if(!m){m=maps.edMap={map:L.map('edMap',{zoomControl:true,attributionControl:true}),layer:null,fitted:false};
@@ -1220,13 +1231,14 @@ function drawEditMap(){
  if(m.layer) m.layer.remove();
  const items=[];
  if(ed.coords) items.push(L.polyline(ed.coords,{color:'#fff',weight:9,opacity:.9}),L.polyline(ed.coords,{color:'#0b2545',weight:5}));
- ed.stops.forEach((st,i)=>{if(!st)return;const mk=L.marker([st.lat,st.lon],{draggable:true,icon:pinIcon(i),autoPan:true});
+ ed.stops.forEach((st,i)=>{if(!st)return;const f=ed.stops[0],l=ed.stops[ed.stops.length-1],sd=f&&l&&f.lon<l.lon?'left':'right';
+  const mk=mapPin([st.lat,st.lon],i,ed.stops.length,true,i===0?sd:sd==='left'?'right':'left');
   mk.on('dragend',async()=>{const ll=mk.getLatLng();snap();ed.stops[i]={label:'',lat:+ll.lat.toFixed(5),lon:+ll.lng.toFixed(5)};ed.sel=null;reroute();
    const a=await reverseGeo(ll.lat,ll.lng);if(a&&ed.stops[i]&&ed.stops[i].lat===+ll.lat.toFixed(5)){ed.stops[i].label=a;renderSummary()}});
   mk.on('click',()=>{ed.sel=i;showPinbar()});items.push(mk)});
  m.layer=L.layerGroup(items).addTo(m.map);
  setTimeout(()=>{m.map.invalidateSize();const pts=ed.coords||ed.stops.filter(Boolean).map(s=>[s.lat,s.lon]);
-  if(!m.fitted&&pts.length){m.map.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:15});m.fitted=true}},30);
+  if(!m.fitted&&pts.length){m.map.fitBounds(L.latLngBounds(pts),{padding:[105,30],maxZoom:15});m.fitted=true}},30);
  showPinbar();
 }
 function showPinbar(){const i=ed.sel,st=i==null?null:ed.stops[i];$('#pinbar').hidden=!st;
@@ -1259,24 +1271,27 @@ function crossMarks(lines){ // × symbols along rainy parts of the route: more a
    out.push(L.marker(at(l.ll,d,km),{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],
     html:`<svg width="${sz}" height="${sz}" viewBox="0 0 10 10"><path d="M2 2L8 8M8 2L2 8" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M2 2L8 8M8 2L2 8" stroke="#0b1a2e" stroke-width="2" stroke-linecap="round"/></svg>`})}))}}
  return out}
+function mapPin(ll,i,n,draggable,dir){dir=dir||'right';const k=i===0?'s':i===n-1?'e':'v',sz=k==='v'?22:28;
+ const mk=L.marker(ll,{draggable:!!draggable,autoPan:!!draggable,keyboard:false,icon:L.divIcon({className:'',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<div class="lpin ${k}">${LET(i)}</div>`})});
+ if(k!=='v') mk.bindTooltip(T(k==='s'?'startLbl':'endLbl'),{permanent:true,direction:dir,offset:[dir==='left'?-16:16,0],className:'plbl '+k,interactive:false});
+ return mk}
 function drawMap(id,c,lines,stops){
  let m=maps[id];
  if(!m){m=maps[id]={map:L.map(id,{zoomControl:false,attributionControl:true}),layer:null};
   L.tileLayer('https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png',{maxZoom:19,attribution:'Kaart: PDOK/Kadaster'}).addTo(m.map)}
  if(m.layer) m.layer.remove();
+ const sDir=c[0][1]>=c[c.length-1][1]?'right':'left',eDir=sDir==='right'?'left':'right'; // labels point away from the route
  m.layer=L.layerGroup(lines.flatMap(l=>[L.polyline(l.ll,{color:'#ffffff',weight:9,opacity:.9}),L.polyline(l.ll,{color:l.color,weight:5,opacity:1})]).concat([
   ...(cbMap?crossMarks(lines):[]),
-  ...(stops&&stops.length>2?stops.slice(1,-1).filter(Boolean).map(s=>L.circleMarker([s.lat,s.lon],{radius:5,color:'#0b2545',weight:3,fillColor:'#fff',fillOpacity:1})):[]),
-  L.circleMarker(c[0],{radius:7,color:'#fff',weight:3,fillColor:'#0b2545',fillOpacity:1}),
-  L.circleMarker(c[c.length-1],{radius:7,color:'#0b2545',weight:3,fillColor:'#ffb703',fillOpacity:1})])).addTo(m.map);
- setTimeout(()=>{m.map.invalidateSize();m.map.fitBounds(L.latLngBounds(c),{padding:[24,24]})},30);
+  ...((stops&&stops.length>2?stops:[null,null]).map((s,i,a)=>i===0?mapPin(c[0],0,a.length,false,sDir):i===a.length-1?mapPin(c[c.length-1],i,a.length,false,eDir):s?mapPin([s.lat,s.lon],i,a.length):null).filter(Boolean))])).addTo(m.map);
+ setTimeout(()=>{m.map.invalidateSize();m.map.fitBounds(L.latLngBounds(c),{padding:[105,30]})},30);
 }
 
 // ---------- route view ----------
-function openRoute(i){cur=routes[i];reversed=false;sel=0;speed=speedOf(cur);custOpen=!!(cur.speed&&cur.speed.custom);show('route',cur.name);renderSpeedRow();loadWx()}
+function openRoute(i){cur=routes[i];reversed=false;sel=0;speed=speedOf(cur);custOpen=!!(cur.speed&&cur.speed.custom);show('route',cur.name);renderSpeedRow();renderEnds();loadWx()}
 const coordsNow=()=>reversed?cur.coords.slice().reverse():cur.coords;
 $('#revBtn').onclick=()=>{reversed=!reversed;const p=cur.name.split(/\s*[→>-]+\s*/);
- $('#title').textContent=reversed&&p.length===2?`${p[1]} → ${p[0]}`:reversed?T('retTitle',{n:cur.name}):cur.name;loadWx()};
+ $('#title').textContent=reversed&&p.length===2?`${p[1]} → ${p[0]}`:reversed?T('retTitle',{n:cur.name}):cur.name;renderEnds();loadWx()};
 $('#refBtn').onclick=()=>{wxKey='';loadWx()};
 async function loadWx(){
  const c=coordsNow(),d=cum(c),L=d[d.length-1];
@@ -1293,8 +1308,11 @@ async function loadWx(){
    wxKey=key}catch(e){$('#vCard').innerHTML=`<p class="err">${esc(e.message)}. ${T('tryAgain')}</p>`;return}}
  renderRoute();
 }
+function renderEnds(){const st=reversed?cur.stops.slice().reverse():cur.stops,n=st.length,f=st[0],l=st[n-1];
+ $('#rEnds').innerHTML=`<li><span class="pin s">A</span><span><small>${T('startLbl')}</small>${esc(f&&f.label||T('pinPlace'))}</span></li>
+  <li><span class="pin e">${LET(n-1)}</span><span><small>${T('endLbl')}</small>${esc(l&&l.label||T('pinPlace'))}</span></li>`}
 function renderRoute(){
- const c=coordsNow(),now=Date.now();
+ const c=coordsNow(),now=Date.now();renderEnds();
  const all=OFFS.map(o=>{const a=analyse(c,now+o*6e4);a.v=verdict(a);a.o=o;return a});
  const best=all.reduce((b,a)=>a.total<b.total-1e-6?a:b,all[0]);
  const showBest=all.some(a=>a.v.k>0)&&best.v.k<all[0].v.k;
@@ -1312,7 +1330,7 @@ function renderRoute(){
    :`<p class="muted" style="margin:10px 0 0">${T('noRain')}</p>`}
   ${a.miss?`<p class="muted">${T('beyond')}</p>`:''}
   <div class="legend">${CL.map((x,k)=>`<span><i class="p${k}"></i>${T('c'+k)}</span>`).join('')}</div>`;
- drawMap('rMap',c,a.runs.map(r=>({ll:a.res.slice(a.res.indexOf(r.a),a.res.indexOf(r.b)+2).map(s=>s.ll),color:HEX[CL[r.k].c],k:r.k})),cur.stops);
+ drawMap('rMap',c,a.runs.map(r=>({ll:a.res.slice(a.res.indexOf(r.a),a.res.indexOf(r.b)+2).map(s=>s.ll),color:HEX[CL[r.k].c],k:r.k})),reversed?cur.stops.slice().reverse():cur.stops);
  $('#rSrc').textContent=DEMO?T('via',{m:T('demoRain'),t:hhmm(wx.at)}):wx.src==='radar'?T('viaRadar',{t:hhmm(wx.at)}):(wx.fallback?T('fallback',{m:MODEL_NAME(wx.src)})+' ':'')+T('via',{m:MODEL_NAME(wx.src),t:hhmm(wx.at)});
 }
 $('#deps').onclick=e=>{const b=e.target.closest('.chip');if(b){sel=+b.dataset.i;renderRoute()}};
