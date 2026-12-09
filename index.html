@@ -709,6 +709,20 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
 </head>
 <body>
 <div id="demoBar" class="demo" hidden data-t="demo"></div>
+<style>
+.sheet{position:fixed;inset:0;z-index:3000;background:#0009;display:flex;align-items:flex-end;justify-content:center}
+.sheet .panel{background:var(--card);color:var(--ink);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px);box-shadow:0 -8px 30px #0005}
+@media(min-width:600px){.sheet{align-items:center}.sheet .panel{border-radius:20px}}
+.sheet h3{font-size:19px;margin-bottom:12px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-bottom:14px}
+.igrid button{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-size:26px;cursor:pointer}
+.igrid button.on{border:2px solid var(--navy);background:light-dark(#e6f0ff,#16284a)}
+@media (prefers-color-scheme:dark){.igrid button.on{border-color:#8fd3ff}}
+.igrid button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<div class="sheet" id="iconSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="iconTitle">
+ <h3 id="iconTitle" data-t="pickIcon"></h3><div class="igrid" id="iconGrid"></div>
+ <button class="btn ghost" id="iconClose" data-t="cancel"></button></div></div>
 <header>
  <button class="back" id="back" hidden data-ta="back">‹</button>
  <svg class="drop" viewBox="24 22 72 76" aria-hidden="true"><path d="M28 94V26h18l30 44V26h16v68H74L44 50v44z" fill="#ffffff"/><path d="M67 29 C72.58 35.75 73.2 40.589999999999996 73.2 44 A6.2 6.2 0 0 1 60.8 44 C60.8 40.589999999999996 61.42 35.75 67 29Z" fill="#8fd3ff"/><path d="M53 68 C58.58 74.75 59.2 79.59 59.2 83 A6.2 6.2 0 0 1 46.8 83 C46.8 79.59 47.42 74.75 53 68Z" fill="#8fd3ff"/></svg>
@@ -729,12 +743,13 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
 .pr .row{display:flex;align-items:center;gap:6px}
 .pr .ico{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer}
 .pr input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);font-size:16px}
-.pr .st{display:flex;align-items:center;gap:2px;flex:none}
+.pr .row{flex-wrap:wrap}
+.pr .st{display:flex;align-items:center;gap:2px;flex:none;order:9;flex-basis:100%;padding-left:46px;margin-top:2px}
+.pr .st button{width:40px}
 .pr .st button{width:32px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
 .pr .st b{min-width:2ch;text-align:center;font-size:17px}
 .pr .st small{color:var(--mute);margin-right:2px}
 .pr .up{flex:none;width:30px;height:44px;border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer}.pr .up:disabled{visibility:hidden}
-@media(max-width:380px){.pr .st small{display:none}}
 .pr .rm{flex:none;width:32px;height:44px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
 .note{font-size:13px;color:light-dark(#8a5a00,#ffcf66);background:light-dark(#fff4d6,#3a2c05);border-radius:10px;padding:8px 10px;margin-top:8px}
 .note .acts{display:flex;gap:8px;margin-top:8px}.note .acts .btn{min-height:40px;width:auto;padding:0 14px}
@@ -902,7 +917,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const DEMO=/[?&#]demo/.test(location.href);
 const OFFS=[0,5,10,15,30];
 const TX={
-en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New route',speed:'My cycling speed',speeds:'My speeds',speedsSub:'Shortcuts on the route screen. New routes start with the top one.',addPreset:'+ Add speed',presetName:'Name',icon:'Change icon',custom:'Custom',customSpeed:'Own speed for this route',usedBy:'Used by: {r}. Changes apply there too.',delSure:'Remove “{n}”?',delUsed:'{r} will keep {k} km/h as its own speed.',cancel:'Cancel',lastOne:'Keep at least one speed.',newPreset:'New',slower:'Slower',faster:'Faster',kmh:'km/h',
+en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New route',speed:'My cycling speed',speeds:'My speeds',speedsSub:'Shortcuts on the route screen. New routes start with the top one.',addPreset:'+ Add speed',presetName:'Name',icon:'Change icon',pickIcon:'Choose an icon',custom:'Custom',customSpeed:'Own speed for this route',usedBy:'Used by: {r}. Changes apply there too.',delSure:'Remove “{n}”?',delUsed:'{r} will keep {k} km/h as its own speed.',cancel:'Cancel',lastOne:'Keep at least one speed.',newPreset:'New',slower:'Slower',faster:'Faster',kmh:'km/h',
  src:'Rain forecast from',srcSub:'KNMI radar: 5-minute steps, sharpest for the next 2 hours. The weather models use 15-minute steps.',cb:'Crosses on the map',cbSub:'Marks rainy parts of the route with ×, for colourblind use',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · addresses & map: PDOK',from:'From',to:'To',addrPh:'Street and number, or postcode',
  find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
@@ -916,7 +931,7 @@ en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New rout
  start:'Start {t}',arr:'Arrive {t}',stripAria:'Rain along the route',rainFrom:'Rain from km {a} to {b}',heaviest:'Heaviest: {c} around km {k}',
  noRain:'No rain expected anywhere on your route at the moment you pass by.',beyond:'Part of this ride is beyond the forecast window.',
  viaRadar:'KNMI radar forecast · issued {t}',fallback:'Radar not available right now, so this uses the {m} model.',demoRain:'Demo rain',via:'{m} forecast via Open-Meteo · updated {t}'},
-nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
+nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',pickIcon:'Kies een icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
  src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · adressen & kaart: PDOK',from:'Van',to:'Naar',addrPh:'Straat en huisnummer, of postcode',
  find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
@@ -946,12 +961,18 @@ const RADAR_BASE=store.get('radarBase','')||RADAR_DEFAULT;
 let cbMap=store.get('cbmap',false), routes=store.get('routes',[]), speed=14, model=store.get('model',RADAR_BASE?'radar':'knmi_seamless');
 if(model==='radar'&&!RADAR_BASE) model='knmi_seamless';
 // speed presets; each route remembers {preset:id} or {custom:kmh}
-const ICONS=['🚴','🚲','⚡','🏁','🐢','🛵','👶','🌧️','🚀'];
+const ICONS=['🚴','🚲','⚡','🏁','🛵','🐢','🐎','🚀','💨','🏔️','🌧️','☀️','🌙','🎒','🧺','👶','🐕','🏃'];
 let presets=store.get('presets',null);
-if(!presets){const old=store.get('speed',14),nl=(store.get('lang',null)||(((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().startsWith('nl')?'nl':'en'))==='nl';
- presets=[{id:'p2',icon:'🚴',name:nl?'Normaal':'Normal',kmh:old},{id:'p1',icon:'🚲',name:nl?'Rustig':'Relaxed',kmh:12},{id:'p3',icon:'⚡',name:'E-bike',kmh:22},{id:'p4',icon:'🏁',name:nl?'Racefiets':'Racing bike',kmh:28}];
- if(old<=12) presets[1].kmh=Math.max(6,old-3);
- store.set('presets',presets)}
+const isNl=()=> (store.get('lang',null)||(((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().startsWith('nl')?'nl':'en'))==='nl';
+const DEFAULT_PRESETS=()=>{const nl=isNl();return [{id:'p2',icon:'🚴',name:nl?'Normaal':'Normal',kmh:15},{id:'p3',icon:'⚡',name:'E-bike',kmh:24},{id:'p4',icon:'🏁',name:nl?'Racefiets':'Racing bike',kmh:28}]};
+if(!presets){presets=DEFAULT_PRESETS();store.set('presets',presets);store.set('presetsV',2)}
+else if(store.get('presetsV',1)<2){ // first set of defaults (4 presets, untouched names) -> new 3 defaults
+ const old=['Rustig','Relaxed','Normaal','Normal','E-bike','Racefiets','Racing bike'];
+ if(presets.length===4&&presets.every(p=>['p1','p2','p3','p4'].includes(p.id)&&old.includes(p.name))){
+  const p1=presets.find(p=>p.id==='p1');
+  routes.forEach(r=>{if(r.speed&&r.speed.preset==='p1') r.speed={custom:p1.kmh}});
+  presets=DEFAULT_PRESETS();store.set('presets',presets);store.set('routes',routes)}
+ store.set('presetsV',2)}
 const presetOf=r=>r&&r.speed&&r.speed.preset?presets.find(p=>p.id===r.speed.preset):null;
 const speedOf=r=>{if(r&&r.speed){if(r.speed.custom)return r.speed.custom;const p=presetOf(r);if(p)return p.kmh}return presets[0].kmh};
 const defaultSpeed=()=>({preset:presets[0].id});
@@ -1088,13 +1109,23 @@ function renderPresets(){
    <button class="up" data-act="up" data-i="${i}" aria-label="${T('up')}" ${i===0?'disabled':''}>↑</button><button class="rm" data-act="ask" data-i="${i}" aria-label="${T('remove')}">✕</button></div>${note}</li>`}).join('');
 }
 $('#presets').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i,p=presets[i],act=b.dataset.act;
- if(act==='icon'){p.icon=ICONS[(ICONS.indexOf(p.icon)+1)%ICONS.length];prNote[p.id]='used'}
+ if(act==='icon'){openIconSheet(i,b);return}
  if(act==='minus'||act==='plus'){p.kmh=Math.max(6,Math.min(45,p.kmh+(act==='plus'?1:-1)));prNote[p.id]='used'}
  if(act==='ask') prNote[p.id]='del';
  if(act==='cancel') delete prNote[p.id];
  if(act==='up'&&i>0) [presets[i-1],presets[i]]=[presets[i],presets[i-1]];
  if(act==='del'&&presets.length>1){usedBy(p.id).forEach(r=>r.speed={custom:p.kmh});presets.splice(i,1);delete prNote[p.id];store.set('routes',routes)}
  savePresets();renderHome()};
+let iconFor=null,iconFrom=null;
+function openIconSheet(i,from){iconFor=i;iconFrom=from;const cur=presets[i].icon;
+ $('#iconGrid').innerHTML=ICONS.map(x=>`<button data-ic="${x}" class="${x===cur?'on':''}" aria-pressed="${x===cur}">${x}</button>`).join('');
+ $('#iconSheet').hidden=false;($('#iconGrid .on')||$('#iconGrid button')).focus()}
+function closeIconSheet(){$('#iconSheet').hidden=true;if(iconFrom&&document.body.contains(iconFrom))iconFrom.focus();iconFor=null}
+$('#iconGrid').onclick=e=>{const b=e.target.closest('[data-ic]');if(!b||iconFor==null)return;const p=presets[iconFor];
+ p.icon=b.dataset.ic;prNote[p.id]='used';savePresets();const i=iconFor;closeIconSheet();renderHome();document.querySelector(`#presets [data-act=icon][data-i="${i}"]`)?.focus()};
+$('#iconClose').onclick=closeIconSheet;
+$('#iconSheet').onclick=e=>{if(e.target.id==='iconSheet')closeIconSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#iconSheet').hidden)closeIconSheet()});
 $('#presets').oninput=e=>{const inp=e.target.closest('input[data-i]');if(!inp)return;const p=presets[+inp.dataset.i];p.name=inp.value;savePresets();
  if(usedBy(p.id).length&&prNote[p.id]!=='used'){prNote[p.id]='used';const pos=inp.selectionStart;renderPresets();const n=document.querySelector(`#presets input[data-i="${inp.dataset.i}"]`);n.focus();n.setSelectionRange(pos,pos)}};
 $('#addPreset').onclick=()=>{presets.push({id:'p'+Date.now(),icon:ICONS.find(x=>!presets.some(p=>p.icon===x))||ICONS[0],name:T('newPreset'),kmh:18});savePresets();renderHome();
