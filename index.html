@@ -1070,6 +1070,7 @@ function renderEditor(){
  if(ed.mode==='map') drawEditMap(); else if(ed.coords) drawMap('newMap',ed.coords,[{ll:ed.coords,color:'#0b2545'}],ed.stops);
 }
 function renderSummary(msg){
+ if(!msg&&ed.busy) msg=T('routing');
  const ok=ed.coords&&ed.stops.every(Boolean);
  $('#edSum').innerHTML=msg?`<span class="spin"></span><span class="muted">${esc(msg)}</span>`:ok?`<b>${fmtKm(ed.km)} km</b><span class="muted">· ${T('aboutMin',{m:Math.round(ed.km/speed*60),s:speed})}${ed.stops.length>2?' · '+T('viaN',{n:ed.stops.length}):''}</span>`:`<span class="muted">${T('needTwo')}</span>`;
  $('#saveBtn').disabled=!ok||!!msg;
@@ -1093,11 +1094,12 @@ let rtTimer;
 function reroute(){
  clearTimeout(rtTimer);
  const st=ed.stops.filter(Boolean);
- if(st.length<2||!ed.stops[0]||!ed.stops[ed.stops.length-1]){ed.coords=null;renderSummary();if(ed.mode==='map')drawEditMap();return}
- const my=++ed.seq;renderSummary(T('routing'));$('#newErr').textContent='';
+ if(st.length<2||!ed.stops[0]||!ed.stops[ed.stops.length-1]){ed.coords=null;ed.busy=false;ed.seq++;renderSummary();if(ed.mode==='map')drawEditMap();return}
+ const my=++ed.seq;ed.busy=true;renderSummary();$('#newErr').textContent='';
  rtTimer=setTimeout(async()=>{
   try{const c=await bikeRoute(st);if(my!==ed.seq)return;const d=cum(c);ed.coords=c;ed.km=d[d.length-1]}
   catch(e){if(my!==ed.seq)return;ed.coords=null;$('#newErr').textContent=e.message||T('oops')}
+  ed.busy=false;
   renderSummary();if(ed.mode==='map')drawEditMap();else{$('#newMap').hidden=!ed.coords;if(ed.coords)drawMap('newMap',ed.coords,[{ll:ed.coords,color:'#0b2545'}],ed.stops)}
  },150)}
 // map mode
