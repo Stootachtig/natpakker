@@ -759,6 +759,8 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
 .seg button{flex:1;min-height:44px;border:0;background:transparent;cursor:pointer;font-size:14px;padding:4px 6px}
 .seg button.on{background:var(--navy);color:#fff;font-weight:700}
 .empty{text-align:center;padding:28px 12px}
+a.btn{text-decoration:none}
+.support{background:light-dark(#fff8e6,#2a2208);border-color:light-dark(#f5dfa0,#4a3a10)}
 .tog{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
 .tog>span{flex:1}.tog b{display:block;font-size:17px;font-family:"Red Hat Display",sans-serif}
 .tog input{position:absolute;opacity:0;width:1px;height:1px}
@@ -794,6 +796,11 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
  <div class="card">
   <h3 style="font-size:17px;margin-bottom:8px">Taal · Language</h3>
   <div class="seg" id="langSeg"><button data-l="nl">Nederlands</button><button data-l="en">English</button></div>
+ </div>
+ <div class="card support" id="supportCard" hidden>
+  <h3 style="font-size:17px;margin-bottom:4px">☕ <span data-t="supTitle"></span></h3>
+  <p class="muted" style="margin:0 0 12px" data-t="supText"></p>
+  <a class="btn" id="supportLink" target="_blank" rel="noopener" data-t="supBtn"></a>
  </div>
  <p class="muted" data-t="credits"></p>
 </section>
@@ -935,7 +942,7 @@ const TX={
 en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New route',speed:'My cycling speed',speeds:'My speeds',speedsSub:'Shortcuts on the route screen. New routes start with the top one.',addPreset:'+ Add speed',presetName:'Name',icon:'Change icon',pickIcon:'Choose an icon',custom:'Custom',customSpeed:'Own speed for this route',usedBy:'Used by: {r}. Changes apply there too.',delSure:'Remove “{n}”?',delUsed:'{r} will keep {k} km/h as its own speed.',cancel:'Cancel',lastOne:'Keep at least one speed.',newPreset:'New',slower:'Slower',faster:'Faster',kmh:'km/h',
  src:'Rain forecast from',srcSub:'KNMI radar: 5-minute steps, sharpest for the next 2 hours. The weather models use 15-minute steps.',cb:'Crosses on the map',cbSub:'Marks rainy parts of the route with ×, for colourblind use',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · addresses & map: PDOK',from:'From',to:'To',addrPh:'Street and number, or postcode',
- find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',offline:'Offline',offNote:'No connection. You are seeing the last forecast, fetched at {t}. It updates by itself when you are back online.',offNoData:'No connection, and no saved forecast for this route yet.',offRoute:'Finding addresses and routes needs a connection.',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
+ find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',offline:'Offline',offNote:'No connection. You are seeing the last forecast, fetched at {t}. It updates by itself when you are back online.',offNoData:'No connection, and no saved forecast for this route yet.',offRoute:'Finding addresses and routes needs a connection.',supTitle:'Support Natpakker',supText:'Natpakker is free and ad-free. Find it useful? Buy me a coffee.',supBtn:'Buy me a coffee',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
  c0:'Dry',c1:'Light rain',c2:'Moderate rain',c3:'Heavy rain',c4:'Downpour',
  w0:'Dry',h0:'You stay dry',w1:'Drops',h1:'A few drops',w2:'Wet',h2:'You get wet',w3:'Soaked',h3:'Natpak!',
  minAt:'{m} min at {s} km/h',aboutMin:'about {m} minutes at {s} km/h',del:'Delete route',sure:'Delete?',
@@ -949,7 +956,7 @@ en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New rout
 nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',pickIcon:'Kies een icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
  src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · adressen & kaart: PDOK',from:'Van',to:'Naar',addrPh:'Straat en huisnummer, of postcode',
- find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',offline:'Offline',offNote:'Geen verbinding. Je ziet de laatst opgehaalde verwachting van {t}. Zodra je weer online bent, werkt hij zichzelf bij.',offNoData:'Geen verbinding, en nog geen opgeslagen verwachting voor deze route.',offRoute:'Adressen en routes zoeken lukt alleen met verbinding.',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
+ find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',offline:'Offline',offNote:'Geen verbinding. Je ziet de laatst opgehaalde verwachting van {t}. Zodra je weer online bent, werkt hij zichzelf bij.',offNoData:'Geen verbinding, en nog geen opgeslagen verwachting voor deze route.',offRoute:'Adressen en routes zoeken lukt alleen met verbinding.',supTitle:'Steun Natpakker',supText:'Natpakker is gratis en zonder reclame. Vind je hem handig? Trakteer op een koffie.',supBtn:'Trakteer op een koffie',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
  c0:'Droog',c1:'Lichte regen',c2:'Matige regen',c3:'Zware regen',c4:'Hoosbui',
  w0:'Droog',h0:'Je blijft droog',w1:'Spatjes',h1:'Een paar druppels',w2:'Nat',h2:'Je wordt nat',w3:'Doorweekt',h3:'Natpak!',
  minAt:'{m} min op {s} km/u',aboutMin:'ongeveer {m} minuten op {s} km/u',del:'Route verwijderen',sure:'Verwijderen?',
@@ -971,8 +978,12 @@ const store={get(k,d){try{const v=localStorage.getItem('np.'+k);return v==null?d
  set(k,v){try{localStorage.setItem('np.'+k,JSON.stringify(v))}catch(e){}}};
 // Where the radar collector publishes its files. Filled in once it is hosted; ?radar=URL overrides (for testing).
 const RADAR_DEFAULT='';
+// Support link: shown on the web only. The Google Play version opens with ?source=twa and never shows it (Play payments policy).
+const SUPPORT_URL='';
 try{const q=new URLSearchParams(location.search).get('radar');if(q!=null)store.set('radarBase',q)}catch(e){}
 const RADAR_BASE=store.get('radarBase','')||RADAR_DEFAULT;
+try{if(new URLSearchParams(location.search).get('source')==='twa'||document.referrer.startsWith('android-app://'))store.set('twa',true)}catch(e){}
+const IN_PLAY_APP=store.get('twa',false);
 let cbMap=store.get('cbmap',false), routes=store.get('routes',[]), speed=14, model=store.get('model',RADAR_BASE?'radar':'knmi_seamless');
 if(model==='radar'&&!RADAR_BASE) model='knmi_seamless';
 // speed presets; each route remembers {preset:id} or {custom:kmh}
@@ -1099,6 +1110,7 @@ $('#back').onclick=()=>{show('home');renderHome()};
 
 function renderHome(){
  $('#cbMap').checked=cbMap;renderPresets();
+ $('#supportCard').hidden=!SUPPORT_URL||IN_PLAY_APP;if(SUPPORT_URL)$('#supportLink').href=SUPPORT_URL;
  document.querySelectorAll('#modelSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.m===model);if(b.dataset.m==='radar')b.hidden=!RADAR_BASE});
  $('#routes').innerHTML=routes.length?routes.map((r,i)=>`<div class="card route" data-i="${i}" tabindex="0">
   <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a8dff" stroke-width="2"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h6l2 8M10 9L8 6H6M14 6h3"/></svg></span>
