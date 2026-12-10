@@ -1,5 +1,5 @@
 // Natpakker service worker: lets the app open and show the last forecast without a connection.
-const V = 'np-v2';
+const V = 'np-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon.svg', './privacy.html', './faq.html'];
 const DATA_HOSTS = ['raw.githubusercontent.com', 'api.open-meteo.com'];
 const TILE_HOST = 'service.pdok.nl';

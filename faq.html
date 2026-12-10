@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b2545">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <title>Natpakker · Vragen &amp; uitleg</title>
 <link rel="icon" href="icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
@@ -33,6 +34,9 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .p3{background:#2b4fd8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M1.6 1.6L6.4 6.4M6.4 1.6L1.6 6.4' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/8px 8px}
 .p4{background:#4a148c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M1 1L5 5M5 1L1 5' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/6px 6px}
 .pnd{background:repeating-linear-gradient(135deg,light-dark(#c9d1dc,#3a4558) 0 5px,light-dark(#eef1f5,#1b2638) 5px 10px)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
+.mail button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Red Hat Text",sans-serif;cursor:pointer}
+.mail a{font-weight:700;font-size:17px}
 .toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:10px 0 0}
 </style>
 </head>
@@ -42,7 +46,7 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 
 <section id="nl">
  <h1>Vragen &amp; uitleg</h1>
- <div class="toc"><a href="#nl-oordeel">Het oordeel</a><a href="#nl-niveaus">Regenniveaus</a><a href="#nl-reken">Hoe rekent het?</a><a href="#nl-bron">Bronnen</a><a href="#nl-grijs">Grijs gestreept</a><a href="#nl-nauw">Nauwkeurigheid</a><a href="#nl-overig">Overig</a></div>
+ <div class="toc"><a href="#nl-oordeel">Het oordeel</a><a href="#nl-niveaus">Regenniveaus</a><a href="#nl-reken">Hoe rekent het?</a><a href="#nl-bron">Bronnen</a><a href="#nl-grijs">Grijs gestreept</a><a href="#nl-nauw">Nauwkeurigheid</a><a href="#nl-overig">Overig</a><a href="#nl-contact">Contact</a></div>
 
  <h2 id="nl-oordeel">Wat betekenen Droog, Spatjes, Nat en Natpak!?</h2>
  <p>Het oordeel gaat over hoeveel regen er tijdens je rit op je valt, opgeteld over de hele route.</p>
@@ -97,12 +101,15 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
  <p><b>Routes importeren en exporteren.</b> Met "Route importeren" op het startscherm laad je een GPX-, TCX-, KML- of GeoJSON-bestand, bijvoorbeeld uit Komoot, Strava, Garmin Connect of Google My Maps. Het exacte pad blijft behouden. Op het routescherm zet "Exporteren" je route in Google Maps (die rekent zelf een fietsroute via je stops) of maakt er een GPX-bestand van voor je sport-app.</p>
  <p><b>Snelheden.</b> Elke route onthoudt zijn eigen snelheid. Kies een snelheid op het routescherm, of stel je eigen snelheid in met "Eigen".</p>
  <p><b>Privacy.</b> Geen account, geen reclame, geen tracking. Lees de <a href="privacy.html#nl">privacyverklaring</a>.</p>
- <p class="muted">Vraag of idee? <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a></p>
+ <h2 id="nl-contact">Contact</h2>
+ <p>Vragen, een fout gevonden of een idee? Mail gerust.</p>
+ <div class="mail" data-mail><button type="button">Toon e-mailadres</button></div>
+ <p class="muted">Liever openbaar? <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a></p>
 </section>
 
 <section id="en" lang="en">
  <h1>Questions &amp; explanation</h1>
- <div class="toc"><a href="#en-verdict">The verdict</a><a href="#en-levels">Rain levels</a><a href="#en-how">How it works</a><a href="#en-src">Sources</a><a href="#en-grey">Grey stripes</a><a href="#en-acc">Accuracy</a><a href="#en-other">Other</a></div>
+ <div class="toc"><a href="#en-verdict">The verdict</a><a href="#en-levels">Rain levels</a><a href="#en-how">How it works</a><a href="#en-src">Sources</a><a href="#en-grey">Grey stripes</a><a href="#en-acc">Accuracy</a><a href="#en-other">Other</a><a href="#en-contact">Contact</a></div>
 
  <h2 id="en-verdict">What do Dry, Drops, Wet and Natpak! mean?</h2>
  <p>The verdict is about how much rain falls on you during the ride, added up over the whole route.</p>
@@ -157,8 +164,17 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
  <p><b>Importing and exporting routes.</b> "Import route" on the home screen loads a GPX, TCX, KML or GeoJSON file, for example from Komoot, Strava, Garmin Connect or Google My Maps. The exact path is kept. On the route screen, "Export" opens your route in Google Maps (which works out its own bike route via your stops) or makes a GPX file for your sports app.</p>
  <p><b>Speeds.</b> Each route remembers its own speed. Pick a speed on the route screen, or set your own with "Custom".</p>
  <p><b>Privacy.</b> No account, no ads, no tracking. Read the <a href="privacy.html#en">privacy statement</a>.</p>
- <p class="muted">Question or idea? <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a></p>
+ <h2 id="en-contact">Contact</h2>
+ <p>Questions, found a bug or have an idea? Feel free to email.</p>
+ <div class="mail" data-mail><button type="button">Show email address</button></div>
+ <p class="muted">Prefer public? <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a></p>
 </section>
 </main>
+<script>
+{const k=[106,104,100,41,107,110,102,106,96,71,117,98,108,108,102,119,115,102,105];
+ document.querySelectorAll('[data-mail]').forEach(box=>box.querySelector('button').addEventListener('click',()=>{
+  const a=k.map(c=>String.fromCharCode(c^7)).reverse().join(''),l=document.createElement('a');
+  l.href='mai'+'lto:'+a;l.textContent=a;box.replaceChildren(l);l.focus()}))}
+</script>
 </body>
 </html>
