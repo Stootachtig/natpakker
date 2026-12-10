@@ -771,6 +771,8 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
 .seg button{flex:1;min-height:44px;border:0;background:transparent;cursor:pointer;font-size:14px;padding:4px 6px}
 .seg button.on{background:var(--navy);color:#fff;font-weight:700}
 .empty{text-align:center;padding:28px 12px}
+.imp{margin-top:8px;cursor:pointer}
+.impnote{font-size:14px;margin:0 0 12px;padding:8px 10px;border-radius:10px;background:light-dark(#e6f0ff,#16284a)}
 a.btn{text-decoration:none}
 .support{background:light-dark(#fff8e6,#2a2208);border-color:light-dark(#f5dfa0,#4a3a10)}
 .tog{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
@@ -833,6 +835,9 @@ a.btn{text-decoration:none}
 <section class="view on" id="v-home">
  <div id="routes"></div>
  <button class="btn" id="addBtn" data-t="addRoute"></button>
+ <label class="btn ghost imp" for="impFile"><span data-t="importRoute"></span></label>
+ <input type="file" id="impFile" accept=".gpx,.tcx,.kml,.geojson,.json,application/gpx+xml,application/vnd.google-earth.kml+xml,application/geo+json" hidden>
+ <p class="err" id="impErr" role="alert"></p>
  <div style="height:14px"></div>
  <div class="card">
   <h3 style="font-size:17px;margin-bottom:4px" data-t="speeds"></h3>
@@ -912,6 +917,7 @@ a.btn{text-decoration:none}
 .rends span{line-height:1.3}
 </style>
 <section class="view" id="v-edit">
+ <p class="impnote" id="impNote" hidden data-t="impNote"></p>
  <div class="seg mode" id="edMode"><button data-v="list" data-t="modeList"></button><button data-v="map" data-t="modeMap"></button></div>
  <div id="edList">
   <ol class="stops" id="stops"></ol>
@@ -1019,7 +1025,7 @@ const TX={
 en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New route',speed:'My cycling speed',speeds:'My speeds',speedsSub:'Shortcuts on the route screen. New routes start with the top one.',addPreset:'+ Add speed',presetName:'Name',icon:'Change icon',pickIcon:'Choose an icon',custom:'Custom',customSpeed:'Own speed for this route',usedBy:'Used by: {r}. Changes apply there too.',delSure:'Remove “{n}”?',delUsed:'{r} will keep {k} km/h as its own speed.',cancel:'Cancel',lastOne:'Keep at least one speed.',newPreset:'New',slower:'Slower',faster:'Faster',kmh:'km/h',
  src:'Rain forecast from',srcSub:'KNMI radar: 5-minute steps, sharpest for the next 2 hours. The weather models use 15-minute steps.',cb:'Crosses on the map',cbSub:'Marks rainy parts of the route with ×, for colourblind use',ex:'Exact mode',exSub:'Show the expected millimetres of rain instead of Dry / Drops / Wet',mmOn2:'{mm} on you',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · addresses & map: PDOK',from:'From',to:'To',addrPh:'Street and number, or postcode',
- find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'Return trip',refresh:'Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',offline:'Offline',offNote:'No connection. You are seeing the last forecast, fetched at {t}. It updates by itself when you are back online.',offNoData:'No connection, and no saved forecast for this route yet.',offRoute:'Finding addresses and routes needs a connection.',supTitle:'Support Natpakker',supText:'Natpakker is free and ad-free. Find it useful? Buy me a coffee.',supBtn:'Buy me a coffee',help:'Help',skip:'Skip',next:'Next',more:'More explanation',close:'Close',firstRoute:'Make my first route',myRoutes:'↑ My routes',hintChip:'👆 Tap a departure time to see where it rains',i1t:'Save your route',i1p:'Type your start and destination, or tap them on the map. Add stops in between if you like. Natpakker finds a bike route.',i2t:'Pick your speed',i2p:'Normal, E-bike or Racing bike, or set your own speed with “Custom”. Each route remembers its own speed.',i3t:'Read the verdict',i3p:'For leaving now and in 5, 10, 15 or 30 minutes you see Dry, Drops, Wet or Natpak!. The bar shows where on your route it rains; grey stripes mean no forecast. KNMI radar, 2 hours ahead.',export:'Export',expTitle:'Export route',gmaps:'Open in Google Maps',gmapsNote:'Google Maps works out its own bike route via your start, stops and destination, so it may differ slightly from Natpakker’s route.',gmapsMany:'On phones Google Maps takes at most 3 stops in between.',gpxShare:'Share GPX file',gpxDl:'Download GPX file',gpxNote:'The exact route, for Komoot, Strava, Garmin Connect, Wahoo and other sports apps: pick the app in the share menu, or save the file and import it there.',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
+ find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'Return trip',refresh:'Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',offline:'Offline',offNote:'No connection. You are seeing the last forecast, fetched at {t}. It updates by itself when you are back online.',offNoData:'No connection, and no saved forecast for this route yet.',offRoute:'Finding addresses and routes needs a connection.',supTitle:'Support Natpakker',supText:'Natpakker is free and ad-free. Find it useful? Buy me a coffee.',supBtn:'Buy me a coffee',help:'Help',skip:'Skip',next:'Next',more:'More explanation',close:'Close',firstRoute:'Make my first route',myRoutes:'↑ My routes',hintChip:'👆 Tap a departure time to see where it rains',i1t:'Save your route',i1p:'Type your start and destination, or tap them on the map. Add stops in between if you like. Natpakker finds a bike route.',i2t:'Pick your speed',i2p:'Normal, E-bike or Racing bike, or set your own speed with “Custom”. Each route remembers its own speed.',i3t:'Read the verdict',i3p:'For leaving now and in 5, 10, 15 or 30 minutes you see Dry, Drops, Wet or Natpak!. The bar shows where on your route it rains; grey stripes mean no forecast. KNMI radar, 2 hours ahead.',export:'Export',expTitle:'Export route',gmaps:'Open in Google Maps',gmapsNote:'Google Maps works out its own bike route via your start, stops and destination, so it may differ slightly from Natpakker’s route.',gmapsMany:'On phones Google Maps takes at most 3 stops in between.',gpxShare:'Share GPX file',gpxDl:'Download GPX file',gpxNote:'The exact route, for Komoot, Strava, Garmin Connect, Wahoo and other sports apps: pick the app in the share menu, or save the file and import it there.',importRoute:'⤓ Import route (GPX, TCX, KML)',impNote:'Imported route: the exact path from your file is kept. If you change the stops, Natpakker recalculates the route.',impNone:'No route found in this file. Use a GPX, TCX, KML or GeoJSON file with a track or route.',impBig:'This file is too large (max 15 MB).',impBad:'This file could not be read.',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
  c0:'Dry',c1:'Light rain',c2:'Moderate rain',c3:'Heavy rain',c4:'Very heavy rain',cND:'No forecast data',wU:'Unknown',hU:'No forecast for this ride',faqLink:'What do these levels mean?',faqHome:'Questions & explanation',reset15:'↺ 15 km/h',
  w0:'Dry',h0:'You stay dry',w1:'Drops',h1:'A few drops',w2:'Wet',h2:'You get wet',w3:'Soaked',h3:'Natpak!',
  minAt:'{m} min at {s} km/h',aboutMin:'about {m} minutes at {s} km/h',del:'Delete route',sure:'Delete?',
@@ -1033,7 +1039,7 @@ en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New rout
 nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',pickIcon:'Kies een icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
  src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',ex:'Exacte modus',exSub:'Toon de verwachte millimeters regen in plaats van Droog / Spatjes / Nat',mmOn2:'{mm} op je',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · adressen & kaart: PDOK',from:'Van',to:'Naar',addrPh:'Straat en huisnummer, of postcode',
- find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'Terugreis',refresh:'Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',offline:'Offline',offNote:'Geen verbinding. Je ziet de laatst opgehaalde verwachting van {t}. Zodra je weer online bent, werkt hij zichzelf bij.',offNoData:'Geen verbinding, en nog geen opgeslagen verwachting voor deze route.',offRoute:'Adressen en routes zoeken lukt alleen met verbinding.',supTitle:'Steun Natpakker',supText:'Natpakker is gratis en zonder reclame. Vind je hem handig? Trakteer op een koffie.',supBtn:'Trakteer op een koffie',help:'Uitleg',skip:'Overslaan',next:'Volgende',more:'Meer uitleg',close:'Sluiten',firstRoute:'Maak mijn eerste route',myRoutes:'↑ Mijn routes',hintChip:'👆 Tik een vertrektijd om te zien waar het regent',i1t:'Sla je route op',i1p:'Typ je vertrek en bestemming, of tik ze aan op de kaart. Voeg eventueel tussenstops toe. Natpakker zoekt een fietsroute.',i2t:'Kies je snelheid',i2p:'Normaal, E-bike of Racefiets, of stel je eigen snelheid in met “Eigen”. Elke route onthoudt zijn eigen snelheid.',i3t:'Lees het oordeel',i3p:'Voor nu, over 5, 10, 15 of 30 minuten zie je Droog, Spatjes, Nat of Natpak!. De balk laat zien waar op je route het regent; grijs gestreept is geen verwachting. KNMI-radar, 2 uur vooruit.',export:'Exporteren',expTitle:'Route exporteren',gmaps:'Open in Google Maps',gmapsNote:'Google Maps rekent zelf een fietsroute via je vertrek, stops en bestemming. Die kan iets afwijken van de route in Natpakker.',gmapsMany:'Op telefoons neemt Google Maps maximaal 3 tussenstops mee.',gpxShare:'GPX-bestand delen',gpxDl:'GPX-bestand downloaden',gpxNote:'De exacte route, voor Komoot, Strava, Garmin Connect, Wahoo en andere sport-apps: kies de app in het deelmenu, of sla het bestand op en importeer het daar.',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
+ find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'Terugreis',refresh:'Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',offline:'Offline',offNote:'Geen verbinding. Je ziet de laatst opgehaalde verwachting van {t}. Zodra je weer online bent, werkt hij zichzelf bij.',offNoData:'Geen verbinding, en nog geen opgeslagen verwachting voor deze route.',offRoute:'Adressen en routes zoeken lukt alleen met verbinding.',supTitle:'Steun Natpakker',supText:'Natpakker is gratis en zonder reclame. Vind je hem handig? Trakteer op een koffie.',supBtn:'Trakteer op een koffie',help:'Uitleg',skip:'Overslaan',next:'Volgende',more:'Meer uitleg',close:'Sluiten',firstRoute:'Maak mijn eerste route',myRoutes:'↑ Mijn routes',hintChip:'👆 Tik een vertrektijd om te zien waar het regent',i1t:'Sla je route op',i1p:'Typ je vertrek en bestemming, of tik ze aan op de kaart. Voeg eventueel tussenstops toe. Natpakker zoekt een fietsroute.',i2t:'Kies je snelheid',i2p:'Normaal, E-bike of Racefiets, of stel je eigen snelheid in met “Eigen”. Elke route onthoudt zijn eigen snelheid.',i3t:'Lees het oordeel',i3p:'Voor nu, over 5, 10, 15 of 30 minuten zie je Droog, Spatjes, Nat of Natpak!. De balk laat zien waar op je route het regent; grijs gestreept is geen verwachting. KNMI-radar, 2 uur vooruit.',export:'Exporteren',expTitle:'Route exporteren',gmaps:'Open in Google Maps',gmapsNote:'Google Maps rekent zelf een fietsroute via je vertrek, stops en bestemming. Die kan iets afwijken van de route in Natpakker.',gmapsMany:'Op telefoons neemt Google Maps maximaal 3 tussenstops mee.',gpxShare:'GPX-bestand delen',gpxDl:'GPX-bestand downloaden',gpxNote:'De exacte route, voor Komoot, Strava, Garmin Connect, Wahoo en andere sport-apps: kies de app in het deelmenu, of sla het bestand op en importeer het daar.',importRoute:'⤓ Route importeren (GPX, TCX, KML)',impNote:'Geïmporteerde route: het exacte pad uit je bestand blijft behouden. Wijzig je de stops, dan rekent Natpakker de route opnieuw uit.',impNone:'Geen route gevonden in dit bestand. Gebruik een GPX-, TCX-, KML- of GeoJSON-bestand met een track of route.',impBig:'Dit bestand is te groot (max. 15 MB).',impBad:'Dit bestand kon niet gelezen worden.',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
  c0:'Droog',c1:'Lichte regen',c2:'Matige regen',c3:'Zware regen',c4:'Zeer zware regen',cND:'Geen verwachting',wU:'Onbekend',hU:'Geen verwachting voor deze rit',faqLink:'Wat betekenen deze niveaus?',faqHome:'Vragen & uitleg',reset15:'↺ 15 km/u',
  w0:'Droog',h0:'Je blijft droog',w1:'Spatjes',h1:'Een paar druppels',w2:'Nat',h2:'Je wordt nat',w3:'Doorweekt',h3:'Natpak!',
  minAt:'{m} min op {s} km/u',aboutMin:'ongeveer {m} minuten op {s} km/u',del:'Route verwijderen',sure:'Verwijderen?',
@@ -1262,14 +1268,53 @@ let ed=null; // {idx, stops:[{label,lat,lon}|null], coords, km, hist:[], sel, mo
 const LET=i=>String.fromCharCode(65+i);
 const clone=x=>JSON.parse(JSON.stringify(x));
 const short=s=>(s&&s.label?s.label.split(',')[0]:'')||T('pinPlace');
-function openEditor(idx){
- const r=idx==null?null:routes[idx];
+function openEditor(idx,draft){
+ const r=draft||(idx==null?null:routes[idx]);
  speed=r?speedOf(r):presets[0].kmh;
- ed={idx,stops:r?clone(r.stops):[null,null],coords:r?r.coords:null,km:r?r.km:0,hist:[],sel:null,mode:ed?ed.mode:'list',seq:0};
- $('#fName').value=r?r.name:'';$('#newErr').textContent='';
- show('edit',T(r?'editRoute':'newRoute'));renderEditor();
+ ed={idx,stops:r?clone(r.stops):[null,null],coords:r?r.coords:null,km:r?r.km:0,hist:[],sel:null,mode:ed?ed.mode:'list',seq:0,imported:!!(r&&r.imported)};
+ $('#fName').value=r?r.name:'';$('#newErr').textContent='';$('#impNote').hidden=!(r&&r.imported);
+ show('edit',T(r&&!draft?'editRoute':'newRoute'));renderEditor();
 }
 $('#addBtn').onclick=()=>openEditor(null);
+// ---------- import GPX / TCX / KML / GeoJSON ----------
+function parseRouteFile(text,fname){
+ const t=text.trim();let pts=[],wps=[],name='';
+ const num=(a,b)=>[+(+a).toFixed(5),+(+b).toFixed(5)];
+ if(t[0]==='{'||t[0]==='['){const j=JSON.parse(t);const lines=[];
+  const walk=g=>{if(!g)return;if(g.type==='FeatureCollection')g.features.forEach(walk);else if(g.type==='Feature'){if(!name&&g.properties&&g.properties.name)name=g.properties.name;walk(g.geometry)}
+   else if(g.type==='LineString')lines.push(g.coordinates);else if(g.type==='MultiLineString')g.coordinates.forEach(c=>lines.push(c));else if(g.type==='GeometryCollection')g.geometries.forEach(walk)};
+  walk(j);pts=lines.flat().map(c=>num(c[1],c[0]))}
+ else{const x=new DOMParser().parseFromString(t,'application/xml');if(x.querySelector('parsererror'))throw new Error('bad');
+  const L=(el,n)=>[...el.getElementsByTagNameNS('*',n)];const txt=(el,n)=>{const e=L(el,n)[0];return e?e.textContent.trim():''};
+  const root=x.documentElement.localName.toLowerCase();
+  if(root==='gpx'){const nm=[...L(x,'metadata'),...L(x,'trk'),...L(x,'rte')].map(e=>[...e.children].find(c=>c.localName==='name')).find(Boolean);name=nm?nm.textContent.trim():'';
+   pts=L(x,'trkpt').map(e=>num(e.getAttribute('lat'),e.getAttribute('lon')));
+   if(!pts.length)pts=L(x,'rtept').map(e=>num(e.getAttribute('lat'),e.getAttribute('lon')));
+   wps=L(x,'wpt').map(e=>({lat:+e.getAttribute('lat'),lon:+e.getAttribute('lon'),label:txt(e,'desc')||txt(e,'name')}))}
+  else if(root==='trainingcenterdatabase'){name=txt(x,'Name')||txt(x,'Id');
+   pts=L(x,'Position').map(p=>num(txt(p,'LatitudeDegrees'),txt(p,'LongitudeDegrees')))}
+  else if(root==='kml'){name=txt(x,'name');
+   L(x,'LineString').forEach(ls=>txt(ls,'coordinates').split(/\s+/).filter(Boolean).forEach(c=>{const v=c.split(',');pts.push(num(v[1],v[0]))}));
+   if(!pts.length)L(x,'coord').forEach(c=>{const v=c.textContent.trim().split(/\s+/);pts.push(num(v[1],v[0]))})}
+  else throw new Error('bad')}
+ pts=pts.filter(p=>isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180);
+ // keep a point every ~15 m, max 4000 points
+ const out=[];for(const p of pts){if(!out.length||hav(out[out.length-1],p)>=.015)out.push(p)}
+ if(pts.length&&out[out.length-1]!==pts[pts.length-1])out.push(pts[pts.length-1]);
+ let c=out;if(c.length>4000){const k=Math.ceil(c.length/4000);c=c.filter((p,i)=>i%k===0||i===c.length-1)}
+ return {coords:c,wps:wps.filter(w=>isFinite(w.lat)&&isFinite(w.lon)),name:name||fname.replace(/\.[^.]+$/,'')}}
+$('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';$('#impErr').textContent='';if(!f)return;
+ if(f.size>15e6){$('#impErr').textContent=T('impBig');return}
+ let r;try{r=parseRouteFile(await f.text(),f.name)}catch(err){$('#impErr').textContent=T('impBad');return}
+ let stops,coords=r.coords,km=0;
+ if(coords.length>=2){const d=cum(coords);km=d[d.length-1];
+  stops=[{label:'',lat:coords[0][0],lon:coords[0][1]},{label:'',lat:coords[coords.length-1][0],lon:coords[coords.length-1][1]}]}
+ else if(r.wps.length>=2){stops=r.wps.slice(0,8).map(w=>({label:w.label||'',lat:+w.lat.toFixed(5),lon:+w.lon.toFixed(5)}));coords=null}
+ else{$('#impErr').textContent=T('impNone');return}
+ openEditor(null,{name:r.name,stops,coords,km,imported:!!coords});
+ if(!coords) reroute();
+ // fill in addresses for start and end
+ for(const st of [ed.stops[0],ed.stops[ed.stops.length-1]]){if(st&&!st.label){const a=await reverseGeo(st.lat,st.lon);if(a&&ed){st.label=a;renderEditor()}}}};
 $('#editBtn').onclick=()=>{const i=routes.indexOf(cur);if(i>=0) openEditor(i)};
 function snap(){ed.hist.push(clone(ed.stops));if(ed.hist.length>30)ed.hist.shift();$('#undoBtn').disabled=false}
 $('#undoBtn').onclick=()=>{if(!ed.hist.length)return;ed.stops=ed.hist.pop();$('#undoBtn').disabled=!ed.hist.length;ed.sel=null;renderEditor();reroute()};
@@ -1358,7 +1403,7 @@ async function mapTap(ll){
 }
 $('#saveBtn').onclick=()=>{if(!ed||!ed.coords)return;
  const name=$('#fName').value.trim()||$('#fName').placeholder;
- const rec={name,stops:ed.stops,coords:ed.coords,km:ed.km};
+ const rec={name,stops:ed.stops,coords:ed.coords,km:ed.km,imported:!!(ed.imported&&!ed.hist.length)};
  if(ed.idx==null) routes.push({id:Date.now(),speed:defaultSpeed(),...rec}); else Object.assign(routes[ed.idx],rec);
  store.set('routes',routes);wxKey='';
  if(ed.idx!=null&&cur===routes[ed.idx]){show('route',cur.name);reversed=false;loadWx()}else{show('home');renderHome()}};
