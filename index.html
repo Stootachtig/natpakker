@@ -794,6 +794,10 @@ a.btn{text-decoration:none}
    <input type="checkbox" id="cbMap"><i aria-hidden="true"></i></label>
  </div>
  <div class="card">
+  <label class="tog"><span><b data-t="ex"></b><span class="muted" data-t="exSub"></span></span>
+   <input type="checkbox" id="exMode"><i aria-hidden="true"></i></label>
+ </div>
+ <div class="card">
   <h3 style="font-size:17px;margin-bottom:8px">Taal · Language</h3>
   <div class="seg" id="langSeg"><button data-l="nl">Nederlands</button><button data-l="en">English</button></div>
  </div>
@@ -871,6 +875,8 @@ a.btn{text-decoration:none}
 .chip .t{font-size:13px;color:var(--mute);display:block}
 .chip .i{font-size:26px;line-height:1.2;display:block}
 .chip .w{font-size:12px;font-weight:700;display:block;white-space:nowrap}
+.chip .mm{font-size:11px;color:var(--mute);display:block;white-space:nowrap;min-height:14px;font-variant-numeric:tabular-nums}
+.chip.on .mm{color:inherit;font-weight:600}
 .chip.on{border:2px solid var(--navy);padding:7px 1px 6px;box-shadow:0 4px 14px #0b254533}
 @media (prefers-color-scheme:dark){.chip.on{border-color:#8fd3ff}}
 .chip .best{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--acc);color:#1b1300;font-size:10px;font-weight:800;padding:1px 6px;border-radius:8px}
@@ -940,7 +946,7 @@ const DEMO=/[?&#]demo/.test(location.href);
 const OFFS=[0,5,10,15,30];
 const TX={
 en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New route',speed:'My cycling speed',speeds:'My speeds',speedsSub:'Shortcuts on the route screen. New routes start with the top one.',addPreset:'+ Add speed',presetName:'Name',icon:'Change icon',pickIcon:'Choose an icon',custom:'Custom',customSpeed:'Own speed for this route',usedBy:'Used by: {r}. Changes apply there too.',delSure:'Remove “{n}”?',delUsed:'{r} will keep {k} km/h as its own speed.',cancel:'Cancel',lastOne:'Keep at least one speed.',newPreset:'New',slower:'Slower',faster:'Faster',kmh:'km/h',
- src:'Rain forecast from',srcSub:'KNMI radar: 5-minute steps, sharpest for the next 2 hours. The weather models use 15-minute steps.',cb:'Crosses on the map',cbSub:'Marks rainy parts of the route with ×, for colourblind use',
+ src:'Rain forecast from',srcSub:'KNMI radar: 5-minute steps, sharpest for the next 2 hours. The weather models use 15-minute steps.',cb:'Crosses on the map',cbSub:'Marks rainy parts of the route with ×, for colourblind use',ex:'Exact mode',exSub:'Show the expected millimetres of rain instead of Dry / Drops / Wet',mmOn2:'{mm} mm on you',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · addresses & map: PDOK',from:'From',to:'To',addrPh:'Street and number, or postcode',
  find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',offline:'Offline',offNote:'No connection. You are seeing the last forecast, fetched at {t}. It updates by itself when you are back online.',offNoData:'No connection, and no saved forecast for this route yet.',offRoute:'Finding addresses and routes needs a connection.',supTitle:'Support Natpakker',supText:'Natpakker is free and ad-free. Find it useful? Buy me a coffee.',supBtn:'Buy me a coffee',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
  c0:'Dry',c1:'Light rain',c2:'Moderate rain',c3:'Heavy rain',c4:'Downpour',
@@ -954,7 +960,7 @@ en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New rout
  noRain:'No rain expected anywhere on your route at the moment you pass by.',beyond:'Part of this ride is beyond the forecast window.',
  viaRadar:'KNMI radar forecast · issued {t}',fallback:'Radar not available right now, so this uses the {m} model.',demoRain:'Demo rain',via:'{m} forecast via Open-Meteo · updated {t}'},
 nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',pickIcon:'Kies een icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
- src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',
+ src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',ex:'Exacte modus',exSub:'Toon de verwachte millimeters regen in plaats van Droog / Spatjes / Nat',mmOn2:'{mm} mm op je',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · adressen & kaart: PDOK',from:'Van',to:'Naar',addrPh:'Straat en huisnummer, of postcode',
  find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',offline:'Offline',offNote:'Geen verbinding. Je ziet de laatst opgehaalde verwachting van {t}. Zodra je weer online bent, werkt hij zichzelf bij.',offNoData:'Geen verbinding, en nog geen opgeslagen verwachting voor deze route.',offRoute:'Adressen en routes zoeken lukt alleen met verbinding.',supTitle:'Steun Natpakker',supText:'Natpakker is gratis en zonder reclame. Vind je hem handig? Trakteer op een koffie.',supBtn:'Trakteer op een koffie',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
  c0:'Droog',c1:'Lichte regen',c2:'Matige regen',c3:'Zware regen',c4:'Hoosbui',
@@ -984,7 +990,7 @@ try{const q=new URLSearchParams(location.search).get('radar');if(q!=null)store.s
 const RADAR_BASE=store.get('radarBase','')||RADAR_DEFAULT;
 try{if(new URLSearchParams(location.search).get('source')==='twa'||document.referrer.startsWith('android-app://'))store.set('twa',true)}catch(e){}
 const IN_PLAY_APP=store.get('twa',false);
-let cbMap=store.get('cbmap',false), routes=store.get('routes',[]), speed=14, model=store.get('model',RADAR_BASE?'radar':'knmi_seamless');
+let exMode=store.get('exact',false),cbMap=store.get('cbmap',false), routes=store.get('routes',[]), speed=14, model=store.get('model',RADAR_BASE?'radar':'knmi_seamless');
 if(model==='radar'&&!RADAR_BASE) model='knmi_seamless';
 // speed presets; each route remembers {preset:id} or {custom:kmh}
 const ICONS=['🚴','🚲','⚡','🏁','🛵','🐢','🐎','🚀','💨','🏔️','🌧️','☀️','🌙','🎒','🧺','👶','🐕','🏃'];
@@ -1026,6 +1032,7 @@ function cum(c){const d=[0];for(let i=1;i<c.length;i++)d.push(d[i-1]+hav(c[i-1],
 function at(c,d,km){let i=1;while(i<d.length-1&&d[i]<km)i++;const f=d[i]===d[i-1]?0:Math.max(0,Math.min(1,(km-d[i-1])/(d[i]-d[i-1])));
  return [c[i-1][0]+(c[i][0]-c[i-1][0])*f,c[i-1][1]+(c[i][1]-c[i-1][1])*f]}
 const hhmm=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+const fmtMm=(m,mx)=>{const v=(mx!=null&&mx<.1)||m<.005?'0':m<.1?m.toFixed(2):m<10?m.toFixed(1):m.toFixed(0);return (lang==='nl'?v.replace('.',','):v)+' mm'};
 const fmtKm=k=>lang==='nl'?k.toFixed(1).replace('.',','):k.toFixed(1);
 
 // ---------- APIs ----------
@@ -1109,7 +1116,7 @@ function show(v,title){document.querySelectorAll('.view').forEach(e=>e.classList
 $('#back').onclick=()=>{show('home');renderHome()};
 
 function renderHome(){
- $('#cbMap').checked=cbMap;renderPresets();
+ $('#cbMap').checked=cbMap;$('#exMode').checked=exMode;renderPresets();
  $('#supportCard').hidden=!SUPPORT_URL||IN_PLAY_APP;if(SUPPORT_URL)$('#supportLink').href=SUPPORT_URL;
  document.querySelectorAll('#modelSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.m===model);if(b.dataset.m==='radar')b.hidden=!RADAR_BASE});
  $('#routes').innerHTML=routes.length?routes.map((r,i)=>`<div class="card route" data-i="${i}" tabindex="0">
@@ -1124,6 +1131,7 @@ $('#routes').onclick=e=>{const ed=e.target.closest('[data-edit]');if(ed){openEdi
  const c=e.target.closest('.route');if(c) openRoute(+c.dataset.i)};
 $('#routes').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('route')) openRoute(+e.target.dataset.i)};
 $('#cbMap').onchange=e=>{cbMap=e.target.checked;store.set('cbmap',cbMap)};
+$('#exMode').onchange=e=>{exMode=e.target.checked;store.set('exact',exMode)};
 // presets manager (overview)
 let prNote={}; // id -> 'used' | 'del'
 const usedBy=id=>routes.filter(r=>r.speed&&r.speed.preset===id);
@@ -1335,13 +1343,13 @@ function renderRoute(){
  const best=all.reduce((b,a)=>a.total<b.total-1e-6?a:b,all[0]);
  const showBest=all.some(a=>a.v.k>0)&&best.v.k<all[0].v.k;
  $('#deps').innerHTML=all.map((a,i)=>`<button class="chip${i===sel?' on':''}" data-i="${i}" aria-pressed="${i===sel}">
-  ${showBest&&a===best?`<span class="best">${T('best')}</span>`:''}<span class="t">${a.o?'+'+a.o+' min':T('now')}</span><span class="i">${a.v.i}</span><span class="w">${a.v.w}</span></button>`).join('');
+  ${showBest&&a===best?`<span class="best">${T('best')}</span>`:''}<span class="t">${a.o?'+'+a.o+' min':T('now')}</span><span class="i">${a.v.i}</span><span class="w">${exMode?fmtMm(a.total,a.max):a.v.w}</span>${exMode?'':`<span class="mm">${i===sel?fmtMm(a.total,a.max):''}</span>`}</button>`).join('');
  const a=all[sel],wetRuns=[];
  for(const r of a.runs){if(!r.k)continue;const l=wetRuns[wetRuns.length-1];
   if(l&&a.res.indexOf(l.b)+1===a.res.indexOf(r.a)){l.b=r.b;if(r.k>l.k){l.k=r.k;l.pk=r.a}}else wetRuns.push({...r,pk:r.a})}
  const strip=a.runs.map(r=>`<span class="p${r.k}" style="flex:${Math.max(.0001,r.b.km-r.a.km+.1)}"></span>`).join('');
  $('#vCard').innerHTML=(wx.offline?`<p class="offnote">${T('offNote',{t:hhmm(wx.offline>1?wx.offline:wx.at)})}</p>`:'')+`<div class="verdict"><span class="big">${a.v.i}</span><div><h2>${a.v.h}</h2>
-  <div class="muted">${a.o?T('leaveAt',{t:hhmm(now+a.o*6e4)}):T('leaveNow')} · ${T('arrive',{t:hhmm(a.arr)})}${a.total>=.05?' · '+T('mmOn',{mm:fmtKm(a.total)}):''}</div></div></div>
+  <div class="muted">${a.o?T('leaveAt',{t:hhmm(now+a.o*6e4)}):T('leaveNow')} · ${T('arrive',{t:hhmm(a.arr)})}${' · '+T('mmOn2',{mm:fmtMm(a.total,a.max)})}</div></div></div>
   <div class="strip" role="img" aria-label="${T('stripAria')}">${strip}</div>
   <div class="ends"><span>${T('start',{t:hhmm(now+a.o*6e4)})}</span><span>${fmtKm(a.L)} km</span><span>${T('arr',{t:hhmm(a.arr)})}</span></div>
   ${wetRuns.length?`<ul class="wet">${wetRuns.map(r=>`<li><i class="p${r.k}"></i><span><b>${T('rainFrom',{a:fmtKm(r.a.km),b:fmtKm(Math.min(a.L,r.b.km+.1))})}</b> · ${hhmm(r.a.t)}–${hhmm(r.b.t)}<br><span class="muted">${T('heaviest',{c:T('c'+r.k).toLowerCase(),k:fmtKm(r.pk.km)})}</span></span></li>`).join('')}</ul>`
