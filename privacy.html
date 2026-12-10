@@ -22,6 +22,9 @@ h2{font:800 18px "Red Hat Display",sans-serif;margin:22px 0 4px}
 p,li{margin:6px 0}ul{padding-left:20px}
 .muted{color:var(--mute);font-size:14px}
 a{color:light-dark(#2b4fd8,#8fd3ff)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
+.mail button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Red Hat Text",sans-serif;cursor:pointer}
+.mail a{font-weight:700;font-size:17px}
 </style>
 </head>
 <body>
@@ -50,7 +53,8 @@ a{color:light-dark(#2b4fd8,#8fd3ff)}
  </ul>
  <p>Zoals bij elke website zien deze diensten technische gegevens zoals je IP-adres. Wat zij daarmee doen staat in hun eigen privacyverklaringen.</p>
  <h2>Vragen</h2>
- <p>Vragen of opmerkingen? Laat het weten via <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a>.</p>
+ <p>Vragen of opmerkingen? Mail gerust.</p>
+ <div class="mail" data-mail><button type="button">Toon e-mailadres</button></div>
 </section>
 <section id="en" lang="en">
  <h1>Privacy statement</h1>
@@ -75,8 +79,15 @@ a{color:light-dark(#2b4fd8,#8fd3ff)}
  </ul>
  <p>As with any website, these services see technical data such as your IP address. Their own privacy statements describe what they do with it.</p>
  <h2>Questions</h2>
- <p>Questions or feedback? Let us know at <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a>.</p>
+ <p>Questions or feedback? Feel free to email.</p>
+ <div class="mail" data-mail><button type="button">Show email address</button></div>
 </section>
 </main>
+<script>
+{const k=[106,104,100,41,107,110,102,106,96,71,117,98,108,108,102,119,115,102,105];
+ document.querySelectorAll('[data-mail]').forEach(box=>box.querySelector('button').addEventListener('click',()=>{
+  const a=k.map(c=>String.fromCharCode(c^7)).reverse().join(''),l=document.createElement('a');
+  l.href='mai'+'lto:'+a;l.textContent=a;box.replaceChildren(l);l.focus()}))}
+</script>
 </body>
 </html>
