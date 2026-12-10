@@ -729,7 +729,9 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
  <h1 id="title">Natpakker</h1>
  <span class="offpill" id="offPill" hidden data-t="offline"></span>
  <button class="back" id="editBtn" hidden data-ta="editRoute" style="margin:-8px -10px -8px 0;font-size:20px">✎</button>
+ <button class="back" id="helpBtn" data-ta="help" style="margin:-8px -10px -8px 0;font-size:19px;font-weight:800">?</button>
 </header>
+<button class="jump" id="jumpRoutes" hidden></button>
 
 <style>
 .route{display:flex;align-items:center;gap:12px;cursor:pointer}
@@ -769,6 +771,54 @@ a.btn{text-decoration:none}
 .tog input:checked+i{background:var(--r2)}.tog input:checked+i::after{transform:translateX(20px)}
 .tog input:focus-visible+i{outline:3px solid var(--acc);outline-offset:2px}
 </style>
+<style>
+.jump{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 74px);z-index:1100;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#ffb703;color:#1b1300;font:700 15px "Red Hat Text",sans-serif;box-shadow:0 6px 18px #0004;cursor:pointer}
+.jump:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.intro{position:fixed;inset:0;z-index:3500;background:#0b2545;color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 16px)}
+.intro .top{display:flex;justify-content:flex-end;padding:0 12px}
+.intro .skip{background:none;border:0;color:#cfe8ff;font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 10px;cursor:pointer}
+.slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 28px;text-align:center}
+.slide .pic{width:min(300px,80vw);height:210px;border-radius:24px;background:#13305a;margin-bottom:26px;position:relative;overflow:hidden;display:grid;place-items:center}
+.slide h2{font:800 28px/1.1 "Red Hat Display",sans-serif;margin:0 0 10px}
+.slide p{margin:0 auto;max-width:34ch;color:#d9e8fb;font-size:16px}
+.slide a{color:#8fd3ff}
+.dots{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.dots i{width:8px;height:8px;border-radius:4px;background:#ffffff55;transition:width .2s}
+.dots i.on{width:22px;background:#ffb703}
+.intro .go{margin:0 24px;max-width:480px;align-self:stretch}
+@media(min-width:540px){.intro .go{align-self:center;width:420px}}
+.intro .go .btn{background:#ffb703;color:#1b1300}
+.mchip{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:16px;background:#1d4174;font-size:14px;margin:3px}
+.mchip.on{background:#ffb703;color:#1b1300;font-weight:700}
+.mdeps{display:grid;grid-template-columns:repeat(5,40px);gap:6px;justify-content:center}
+.mdeps span{background:#1d4174;border-radius:10px;padding:4px 0;font-size:20px;line-height:1.2}
+.mdeps span.on{outline:2px solid #ffb703}
+.mstrip{display:flex;width:230px;height:18px;border-radius:9px;overflow:hidden;margin:16px auto 0}
+.hint{position:relative;background:#ffb703;color:#1b1300;border-radius:12px;padding:10px 40px 10px 12px;font-weight:700;font-size:14px;margin:0 0 10px;box-shadow:0 4px 14px #0003}
+.hint::after{content:"";position:absolute;bottom:-7px;left:28px;border:7px solid transparent;border-bottom:0;border-top-color:#ffb703}
+.hint button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;font-size:16px;cursor:pointer;color:#1b1300}
+</style>
+<div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-label="Natpakker">
+ <div class="top"><button class="skip" id="introSkip" data-t="skip"></button></div>
+ <div class="slides" id="slides">
+  <section class="slide"><div class="pic">
+    <svg width="260" height="180" viewBox="0 0 260 180" aria-hidden="true"><path d="M0 40h260M0 100h260M0 150h260M60 0v180M150 0v180M215 0v180" stroke="#1d4174" stroke-width="10"/>
+     <path d="M40 140 C 80 120, 90 70, 140 75 S 200 50, 220 40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M40 140 C 80 120, 90 70, 140 75 S 200 50, 220 40" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round"/>
+     <circle cx="40" cy="140" r="13" fill="#0b2545" stroke="#fff" stroke-width="3"/><text x="40" y="145" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">A</text>
+     <circle cx="140" cy="75" r="9" fill="#fff" stroke="#0b2545" stroke-width="3"/>
+     <circle cx="220" cy="40" r="13" fill="#ffb703" stroke="#0b2545" stroke-width="3"/><text x="220" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1300" font-family="sans-serif">C</text></svg></div>
+   <h2 data-t="i1t"></h2><p data-t="i1p"></p></section>
+  <section class="slide"><div class="pic"><div><span class="mchip">🚴 15</span><span class="mchip on">⚡ 24</span><span class="mchip">🏁 28</span><br><span class="mchip">✎ <span data-t="custom"></span></span></div></div>
+   <h2 data-t="i2t"></h2><p data-t="i2p"></p></section>
+  <section class="slide"><div class="pic"><div><div class="mdeps"><span>☀️</span><span>☀️</span><span class="on">🌦️</span><span>🌧️</span><span>⛈️</span></div>
+    <div class="mstrip"><span class="p0" style="flex:3"></span><span class="p1" style="flex:2"></span><span class="p2" style="flex:2"></span><span class="p0" style="flex:2"></span><span class="pnd" style="flex:1.5"></span></div></div></div>
+   <h2 data-t="i3t"></h2><p><span data-t="i3p"></span> <a href="faq.html" id="introFaq" data-t="more"></a></p></section>
+ </div>
+ <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+ <div class="go"><button class="btn" id="introNext" data-t="next"></button></div>
+</div>
 <main>
 <section class="view on" id="v-home">
  <div id="routes"></div>
@@ -934,6 +984,7 @@ a.btn{text-decoration:none}
    <button id="spReset" class="rst" data-t="reset15"></button></div>
  </div>
  <p class="muted" id="rMeta" style="margin:0 0 12px"></p>
+ <div class="hint" id="chipHint" hidden><span data-t="hintChip"></span><button id="hintClose" data-ta="close">✕</button></div>
  <div class="deps" id="deps"></div>
  <div class="card" id="vCard"></div>
  <div class="map" id="rMap"></div>
@@ -957,7 +1008,7 @@ const TX={
 en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New route',speed:'My cycling speed',speeds:'My speeds',speedsSub:'Shortcuts on the route screen. New routes start with the top one.',addPreset:'+ Add speed',presetName:'Name',icon:'Change icon',pickIcon:'Choose an icon',custom:'Custom',customSpeed:'Own speed for this route',usedBy:'Used by: {r}. Changes apply there too.',delSure:'Remove “{n}”?',delUsed:'{r} will keep {k} km/h as its own speed.',cancel:'Cancel',lastOne:'Keep at least one speed.',newPreset:'New',slower:'Slower',faster:'Faster',kmh:'km/h',
  src:'Rain forecast from',srcSub:'KNMI radar: 5-minute steps, sharpest for the next 2 hours. The weather models use 15-minute steps.',cb:'Crosses on the map',cbSub:'Marks rainy parts of the route with ×, for colourblind use',ex:'Exact mode',exSub:'Show the expected millimetres of rain instead of Dry / Drops / Wet',mmOn2:'{mm} on you',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · addresses & map: PDOK',from:'From',to:'To',addrPh:'Street and number, or postcode',
- find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',offline:'Offline',offNote:'No connection. You are seeing the last forecast, fetched at {t}. It updates by itself when you are back online.',offNoData:'No connection, and no saved forecast for this route yet.',offRoute:'Finding addresses and routes needs a connection.',supTitle:'Support Natpakker',supText:'Natpakker is free and ad-free. Find it useful? Buy me a coffee.',supBtn:'Buy me a coffee',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
+ find:'Find bike route',finding:'Finding route…',name:'Name',save:'Save route',ret:'⇄ Return trip',refresh:'↻ Refresh',newRoute:'New route',editRoute:'Edit route',modeList:'List',modeMap:'Map',addStop:'+ Add stop',offline:'Offline',offNote:'No connection. You are seeing the last forecast, fetched at {t}. It updates by itself when you are back online.',offNoData:'No connection, and no saved forecast for this route yet.',offRoute:'Finding addresses and routes needs a connection.',supTitle:'Support Natpakker',supText:'Natpakker is free and ad-free. Find it useful? Buy me a coffee.',supBtn:'Buy me a coffee',help:'Help',skip:'Skip',next:'Next',more:'More explanation',close:'Close',firstRoute:'Make my first route',myRoutes:'↑ My routes',hintChip:'👆 Tap a departure time to see where it rains',i1t:'Save your route',i1p:'Type your start and destination, or tap them on the map. Add stops in between if you like. Natpakker finds a bike route.',i2t:'Pick your speed',i2p:'Normal, E-bike or Racing bike, or set your own speed with “Custom”. Each route remembers its own speed.',i3t:'Read the verdict',i3p:'For leaving now and in 5, 10, 15 or 30 minutes you see Dry, Drops, Wet or Natpak!. The bar shows where on your route it rains; grey stripes mean no forecast. KNMI radar, 2 hours ahead.',startLbl:'Start',endLbl:'Destination',startPh:'Start: street and number, or postcode',viaPh:'Via: street, place or postcode',endPh:'Destination: street and number, or postcode',hintMap:'Tap the map to add a stop. Drag a pin to move it, tap it to remove it.',remove:'Remove',undo:'↶ Undo',up:'Move up',down:'Move down',routing:'Calculating route…',needTwo:'Choose a start and a destination.',pinOf:'Stop {l}: {a}',pinPlace:'Point on the map',viaN:'{n} stops',
  c0:'Dry',c1:'Light rain',c2:'Moderate rain',c3:'Heavy rain',c4:'Very heavy rain',cND:'No forecast data',wU:'Unknown',hU:'No forecast for this ride',faqLink:'What do these levels mean?',faqHome:'Questions & explanation',reset15:'↺ 15 km/h',
  w0:'Dry',h0:'You stay dry',w1:'Drops',h1:'A few drops',w2:'Wet',h2:'You get wet',w3:'Soaked',h3:'Natpak!',
  minAt:'{m} min at {s} km/h',aboutMin:'about {m} minutes at {s} km/h',del:'Delete route',sure:'Delete?',
@@ -971,7 +1022,7 @@ en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New rout
 nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',pickIcon:'Kies een icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
  src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',ex:'Exacte modus',exSub:'Toon de verwachte millimeters regen in plaats van Droog / Spatjes / Nat',mmOn2:'{mm} op je',
  credits:'Data: KNMI & DWD via Open-Meteo · routes: BRouter, OpenStreetMap · adressen & kaart: PDOK',from:'Van',to:'Naar',addrPh:'Straat en huisnummer, of postcode',
- find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',offline:'Offline',offNote:'Geen verbinding. Je ziet de laatst opgehaalde verwachting van {t}. Zodra je weer online bent, werkt hij zichzelf bij.',offNoData:'Geen verbinding, en nog geen opgeslagen verwachting voor deze route.',offRoute:'Adressen en routes zoeken lukt alleen met verbinding.',supTitle:'Steun Natpakker',supText:'Natpakker is gratis en zonder reclame. Vind je hem handig? Trakteer op een koffie.',supBtn:'Trakteer op een koffie',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
+ find:'Zoek fietsroute',finding:'Route zoeken…',name:'Naam',save:'Route opslaan',ret:'⇄ Terugreis',refresh:'↻ Vernieuwen',newRoute:'Nieuwe route',editRoute:'Route bewerken',modeList:'Lijst',modeMap:'Kaart',addStop:'+ Tussenstop',offline:'Offline',offNote:'Geen verbinding. Je ziet de laatst opgehaalde verwachting van {t}. Zodra je weer online bent, werkt hij zichzelf bij.',offNoData:'Geen verbinding, en nog geen opgeslagen verwachting voor deze route.',offRoute:'Adressen en routes zoeken lukt alleen met verbinding.',supTitle:'Steun Natpakker',supText:'Natpakker is gratis en zonder reclame. Vind je hem handig? Trakteer op een koffie.',supBtn:'Trakteer op een koffie',help:'Uitleg',skip:'Overslaan',next:'Volgende',more:'Meer uitleg',close:'Sluiten',firstRoute:'Maak mijn eerste route',myRoutes:'↑ Mijn routes',hintChip:'👆 Tik een vertrektijd om te zien waar het regent',i1t:'Sla je route op',i1p:'Typ je vertrek en bestemming, of tik ze aan op de kaart. Voeg eventueel tussenstops toe. Natpakker zoekt een fietsroute.',i2t:'Kies je snelheid',i2p:'Normaal, E-bike of Racefiets, of stel je eigen snelheid in met “Eigen”. Elke route onthoudt zijn eigen snelheid.',i3t:'Lees het oordeel',i3p:'Voor nu, over 5, 10, 15 of 30 minuten zie je Droog, Spatjes, Nat of Natpak!. De balk laat zien waar op je route het regent; grijs gestreept is geen verwachting. KNMI-radar, 2 uur vooruit.',startLbl:'Vertrek',endLbl:'Bestemming',startPh:'Vertrek: straat en huisnummer, of postcode',viaPh:'Via: straat, plaats of postcode',endPh:'Bestemming: straat en huisnummer, of postcode',hintMap:'Tik op de kaart om een stop toe te voegen. Sleep een pin om hem te verplaatsen, tik erop om hem te verwijderen.',remove:'Verwijderen',undo:'↶ Ongedaan maken',up:'Omhoog',down:'Omlaag',routing:'Route berekenen…',needTwo:'Kies een vertrek en een bestemming.',pinOf:'Stop {l}: {a}',pinPlace:'Punt op de kaart',viaN:'{n} stops',
  c0:'Droog',c1:'Lichte regen',c2:'Matige regen',c3:'Zware regen',c4:'Zeer zware regen',cND:'Geen verwachting',wU:'Onbekend',hU:'Geen verwachting voor deze rit',faqLink:'Wat betekenen deze niveaus?',faqHome:'Vragen & uitleg',reset15:'↺ 15 km/u',
  w0:'Droog',h0:'Je blijft droog',w1:'Spatjes',h1:'Een paar druppels',w2:'Nat',h2:'Je wordt nat',w3:'Doorweekt',h3:'Natpak!',
  minAt:'{m} min op {s} km/u',aboutMin:'ongeveer {m} minuten op {s} km/u',del:'Route verwijderen',sure:'Verwijderen?',
@@ -1122,7 +1173,7 @@ function analyse(coords,dep){
 
 // ---------- views ----------
 function show(v,title){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
- $('#title').textContent=title||'Natpakker';$('#back').hidden=v==='home';$('#editBtn').hidden=v!=='route';window.scrollTo(0,0)}
+ $('#title').textContent=title||'Natpakker';$('#back').hidden=v==='home';$('#editBtn').hidden=v!=='route';$('#helpBtn').hidden=v!=='home';if(v!=='home')$('#jumpRoutes').hidden=true;window.scrollTo(0,0)}
 $('#back').onclick=()=>{show('home');renderHome()};
 
 function renderHome(){
@@ -1354,6 +1405,7 @@ function renderRoute(){
  const all=OFFS.map(o=>{const a=analyse(c,now+o*6e4);a.v=verdict(a);a.o=o;return a});
  const known=all.filter(a=>a.v.k>=0),best=known.length?known.reduce((b,a)=>a.total<b.total-1e-6?a:b,known[0]):all[0];
  const showBest=known.some(a=>a.v.k>0)&&best.v.k>=0&&best.v.k<all[0].v.k;
+ $('#chipHint').hidden=!!store.get('hintSeen',false)||DEMO;
  $('#deps').innerHTML=all.map((a,i)=>`<button class="chip${i===sel?' on':''}" data-i="${i}" aria-pressed="${i===sel}">
   ${showBest&&a===best?`<span class="best">${T('best')}</span>`:''}<span class="t">${a.o?'+'+a.o+' min':T('now')}</span><span class="i">${a.v.i}</span><span class="w">${exMode&&a.v.k>=0?fmtMm(a.total,a.max):a.v.w}</span>${exMode?'':`<span class="mm">${i===sel&&a.v.k>=0?fmtMm(a.total,a.max):''}</span>`}</button>`).join('');
  const a=all[sel],wetRuns=[];
@@ -1377,13 +1429,35 @@ function renderRoute(){
  drawMap('rMap',c,a.runs.map(r=>({ll:a.res.slice(a.res.indexOf(r.a),a.res.indexOf(r.b)+2).map(s=>s.ll),color:r.k<0?'#8a94a6':HEX[CL[r.k].c],k:r.k,nd:r.k<0})),reversed?cur.stops.slice().reverse():cur.stops);
  $('#rSrc').textContent=DEMO?T('via',{m:T('demoRain'),t:hhmm(wx.at)}):wx.src==='radar'?T('viaRadar',{t:hhmm(wx.at)}):(wx.fallback?T('fallback',{m:MODEL_NAME(wx.src)})+' ':'')+T('via',{m:MODEL_NAME(wx.src),t:hhmm(wx.at)});
 }
-$('#deps').onclick=e=>{const b=e.target.closest('.chip');if(b){sel=+b.dataset.i;renderRoute()}};
+$('#deps').onclick=e=>{const b=e.target.closest('.chip');if(b){sel=+b.dataset.i;hideHint();renderRoute()}};
+const hideHint=()=>{if(!$('#chipHint').hidden){$('#chipHint').hidden=true;store.set('hintSeen',true)}};
+$('#hintClose').onclick=hideHint;
 setInterval(()=>{if($('#v-route').classList.contains('on')&&wx) loadWx()},6e4);
 const netState=()=>{$('#offPill').hidden=navigator.onLine;if(navigator.onLine&&$('#v-route').classList.contains('on')&&cur){wxKey='';loadWx()}};
 addEventListener('online',netState);addEventListener('offline',netState);
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!DEMO){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 
+// first-launch intro (3 cards); reopen with the ? button
+let introFrom=null;
+function openIntro(){introFrom=document.activeElement;$('#intro').hidden=false;$('#slides').scrollTo({left:0});introDots(0);$('#introFaq').href='faq.html#'+lang;$('#introNext').focus()}
+function closeIntro(){$('#intro').hidden=true;store.set('introSeen',true);if(introFrom&&document.body.contains(introFrom))introFrom.focus()}
+const introIdx=()=>Math.round($('#slides').scrollLeft/Math.max(1,$('#slides').clientWidth));
+function introDots(i){document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('#introNext').textContent=T(i===2?'firstRoute':'next')}
+$('#slides').addEventListener('scroll',()=>introDots(introIdx()),{passive:true});
+$('#introNext').onclick=()=>{const i=introIdx();if(i<2){$('#slides').scrollTo({left:(i+1)*$('#slides').clientWidth,behavior:'smooth'});introDots(i+1)}else{closeIntro();openEditor(null)}};
+$('#introSkip').onclick=closeIntro;
+$('#helpBtn').onclick=openIntro;
+document.addEventListener('keydown',e=>{if($('#intro').hidden)return;if(e.key==='Escape')closeIntro();
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=Math.max(0,Math.min(2,introIdx()+(e.key==='ArrowRight'?1:-1)));$('#slides').scrollTo({left:i*$('#slides').clientWidth,behavior:'smooth'});introDots(i)}});
+// "↑ Mijn routes": appears when the routes list is scrolled out of view on the overview
+const seen=new Map();
+const jumpIO=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));const vis=[...seen.values()].some(Boolean);
+ $('#jumpRoutes').hidden=vis||!$('#v-home').classList.contains('on')||!$('#intro').hidden;$('#jumpRoutes').textContent=T('myRoutes')+(routes.length?` (${routes.length})`:'')},{rootMargin:'-70px 0px 0px 0px'});
+jumpIO.observe($('#routes'));jumpIO.observe($('#addBtn'));
+$('#jumpRoutes').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});$('#addBtn').focus({preventScroll:true})};
+
 applyLang();renderHome();$('#offPill').hidden=navigator.onLine;
+if(!store.get('introSeen',false)&&!routes.length&&!DEMO) openIntro();
 }
 </script>
 </body>
