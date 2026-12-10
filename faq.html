@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2545">
+<title>Natpakker · Vragen &amp; uitleg</title>
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#08111f);--card:light-dark(#fff,#111d31);--ink:light-dark(#0b1a2e,#e8eef8);--mute:light-dark(#5b6b80,#93a3ba);--line:light-dark(#dde4ee,#22324b);--dry:light-dark(#2a9d8f,#4cc9b0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif}
+header{background:#0b2545;color:#fff;padding:18px max(5vw,16px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2}
+header img{width:40px;height:40px}
+header b{font:800 22px "Red Hat Display",sans-serif}
+nav{margin-left:auto;display:flex;gap:14px}nav a{color:#8fd3ff}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:20px}
+h1{font:800 28px/1.15 "Red Hat Display",sans-serif;margin:0 0 4px}
+h2{font:800 18px "Red Hat Display",sans-serif;margin:26px 0 6px}
+p,li{margin:6px 0}ul{padding-left:20px}
+.muted{color:var(--mute);font-size:14px}
+a{color:light-dark(#2b4fd8,#8fd3ff)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute)}
+td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:30px;height:18px;border-radius:5px;vertical-align:-4px;border:1px solid var(--line)}
+.p0{background:var(--dry)}
+.p1{background:#8fd3ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M4.5 4.5L9.5 9.5M9.5 4.5L4.5 9.5' stroke='%230b1a2e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/14px 14px}
+.p2{background:#3a8dff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M2.5 2.5L7.5 7.5M7.5 2.5L2.5 7.5' stroke='%230b1a2e' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/10px 10px}
+.p3{background:#2b4fd8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M1.6 1.6L6.4 6.4M6.4 1.6L1.6 6.4' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/8px 8px}
+.p4{background:#4a148c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M1 1L5 5M5 1L1 5' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/6px 6px}
+.pnd{background:repeating-linear-gradient(135deg,light-dark(#c9d1dc,#3a4558) 0 5px,light-dark(#eef1f5,#1b2638) 5px 10px)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header><img src="icon.svg" alt=""><b>Natpakker</b><nav><a href="#nl">NL</a><a href="#en">EN</a><a href="./">App</a></nav></header>
+<main>
+
+<section id="nl">
+ <h1>Vragen &amp; uitleg</h1>
+ <div class="toc"><a href="#nl-oordeel">Het oordeel</a><a href="#nl-niveaus">Regenniveaus</a><a href="#nl-reken">Hoe rekent het?</a><a href="#nl-bron">Bronnen</a><a href="#nl-grijs">Grijs gestreept</a><a href="#nl-nauw">Nauwkeurigheid</a><a href="#nl-overig">Overig</a></div>
+
+ <h2 id="nl-oordeel">Wat betekenen Droog, Spatjes, Nat en Natpak!?</h2>
+ <p>Het oordeel gaat over hoeveel regen er tijdens je rit op je valt, opgeteld over de hele route.</p>
+ <table>
+  <tr><th>Oordeel</th><th>Wanneer</th></tr>
+  <tr><td>☀️ <b>Droog</b></td><td>Nergens op je route regen op het moment dat je er bent</td></tr>
+  <tr><td>🌦️ <b>Spatjes</b></td><td>Minder dan 0,1 mm in totaal: een paar druppels</td></tr>
+  <tr><td>🌧️ <b>Nat</b></td><td>0,1 tot 0,6 mm in totaal</td></tr>
+  <tr><td>⛈️ <b>Natpak!</b></td><td>0,6 mm of meer in totaal</td></tr>
+  <tr><td>❔ <b>Onbekend</b></td><td>Er is voor deze rit geen verwachting beschikbaar</td></tr>
+ </table>
+ <p class="muted">1 mm regen is 1 liter water per vierkante meter. Bij 15 km/u ben je met 0,6 mm al flink nat.</p>
+
+ <h2 id="nl-niveaus">Wanneer is regen licht, matig of zwaar?</h2>
+ <p>De kleuren in de balk en op de kaart laten zien hoe hard het regent op elk stuk van je route, in millimeter per uur (mm/u):</p>
+ <table>
+  <tr><th></th><th>Niveau</th><th class="n">mm per uur</th><th>Zo voelt het op de fiets</th></tr>
+  <tr><td><span class="sw p0"></span></td><td><b>Droog</b></td><td class="n">minder dan 0,1</td><td>Niets</td></tr>
+  <tr><td><span class="sw p1"></span></td><td><b>Lichte regen</b></td><td class="n">0,1 – 1</td><td>Motregen of lichte buitjes</td></tr>
+  <tr><td><span class="sw p2"></span></td><td><b>Matige regen</b></td><td class="n">1 – 2,5</td><td>Echte regen, je jas wordt nat</td></tr>
+  <tr><td><span class="sw p3"></span></td><td><b>Zware regen</b></td><td class="n">2,5 – 8</td><td>Plassen op het fietspad, broek doorweekt</td></tr>
+  <tr><td><span class="sw p4"></span></td><td><b>Zeer zware regen</b></td><td class="n">8 of meer</td><td>Slecht zicht, beter even schuilen</td></tr>
+  <tr><td><span class="sw pnd"></span></td><td><b>Geen verwachting</b></td><td class="n">–</td><td>Zie <a href="#nl-grijs">grijs gestreept</a></td></tr>
+ </table>
+ <p>Deze grenzen zijn gekozen vanuit de fietser: ook "lichte" regen merk je al. Het KNMI hanteert eigen begrippen; zo noemt het KNMI pas een bui van meer dan 25 mm in een uur een hoosbui. Daarom heet ons hoogste niveau "zeer zware regen" en niet "hoosbui".</p>
+ <p class="muted">Kleurenblind? Regen wordt ook met kruisjes aangegeven: hoe dichter en dikker de kruisjes, hoe harder het regent. Kruisjes op de kaart zet je aan in de instellingen.</p>
+
+ <h2 id="nl-reken">Hoe rekent Natpakker?</h2>
+ <ul>
+  <li>Je route wordt verdeeld in stukjes van 100 meter.</li>
+  <li>Met jouw snelheid rekent de app uit hoe laat je bij elk stukje bent.</li>
+  <li>Voor elk stukje kijkt de app hoe hard het precies daar en op dat moment regent.</li>
+  <li>Dat doet hij voor vertrek nu, over 5, 10, 15 en 30 minuten. De droogste optie krijgt het label "Beste".</li>
+ </ul>
+ <p>Ritten langer dan een half uur krijgen tussentijden onder de balk, zodat je ziet hoe laat je waar bent.</p>
+
+ <h2 id="nl-bron">Waar komt de verwachting vandaan?</h2>
+ <ul>
+  <li><b>KNMI-radar</b> (standaard): de radarverwachting van het KNMI, per 5 minuten en per vierkante kilometer, tot 2 uur vooruit. Die wordt elke 5 minuten vernieuwd.</li>
+  <li><b>KNMI Harmonie</b> en <b>DWD ICON-D2</b>: weermodellen in stappen van 15 minuten, via Open-Meteo. De app valt hierop terug als de radar even niet beschikbaar is.</li>
+ </ul>
+ <p>Onderaan het routescherm staat welke bron is gebruikt en hoe laat de verwachting is gemaakt.</p>
+
+ <h2 id="nl-grijs">Wat betekent grijs gestreept, "Geen verwachting"?</h2>
+ <p>Voor dat deel van je rit is er geen verwachting. Meestal komt dat doordat je daar later aankomt dan de verwachting reikt: de radar kijkt 2 uur vooruit. Vertrek je over 30 minuten aan een lange rit, of fiets je langzaam, dan kan het laatste stuk daarbuiten vallen. Het oordeel gaat dan alleen over het deel waar wel een verwachting voor is.</p>
+
+ <h2 id="nl-nauw">Hoe nauwkeurig is het?</h2>
+ <p>Een radarverwachting is het betrouwbaarst voor het eerste uur. Daarna wordt het minder zeker: buien kunnen ontstaan, groeien of verdwijnen. Ook werkt de radar met vakjes van 1 bij 1 km, dus een bui die net naast je route valt kan meetellen, of net niet. Gebruik het oordeel als goede inschatting, niet als garantie.</p>
+
+ <h2 id="nl-overig">Overig</h2>
+ <p><b>Offline?</b> Zonder verbinding zie je de laatst opgehaalde verwachting, met een melding en het tijdstip. Zodra je weer online bent, werkt hij zichzelf bij.</p>
+ <p><b>Snelheden.</b> Elke route onthoudt zijn eigen snelheid. Kies een snelheid op het routescherm, of stel je eigen snelheid in met "Eigen".</p>
+ <p><b>Privacy.</b> Geen account, geen reclame, geen tracking. Lees de <a href="privacy.html#nl">privacyverklaring</a>.</p>
+ <p class="muted">Vraag of idee? <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a></p>
+</section>
+
+<section id="en" lang="en">
+ <h1>Questions &amp; explanation</h1>
+ <div class="toc"><a href="#en-verdict">The verdict</a><a href="#en-levels">Rain levels</a><a href="#en-how">How it works</a><a href="#en-src">Sources</a><a href="#en-grey">Grey stripes</a><a href="#en-acc">Accuracy</a><a href="#en-other">Other</a></div>
+
+ <h2 id="en-verdict">What do Dry, Drops, Wet and Natpak! mean?</h2>
+ <p>The verdict is about how much rain falls on you during the ride, added up over the whole route.</p>
+ <table>
+  <tr><th>Verdict</th><th>When</th></tr>
+  <tr><td>☀️ <b>Dry</b></td><td>No rain anywhere on your route at the moment you're there</td></tr>
+  <tr><td>🌦️ <b>Drops</b></td><td>Less than 0.1 mm in total: a few drops</td></tr>
+  <tr><td>🌧️ <b>Wet</b></td><td>0.1 to 0.6 mm in total</td></tr>
+  <tr><td>⛈️ <b>Natpak!</b></td><td>0.6 mm or more in total ("natpak" is Dutch for getting soaked)</td></tr>
+  <tr><td>❔ <b>Unknown</b></td><td>No forecast is available for this ride</td></tr>
+ </table>
+ <p class="muted">1 mm of rain is 1 litre of water per square metre. At 15 km/h, 0.6 mm already makes you properly wet.</p>
+
+ <h2 id="en-levels">When is rain light, moderate or heavy?</h2>
+ <p>The colours in the bar and on the map show how hard it rains on each part of your route, in millimetres per hour (mm/h):</p>
+ <table>
+  <tr><th></th><th>Level</th><th class="n">mm per hour</th><th>What it feels like on a bike</th></tr>
+  <tr><td><span class="sw p0"></span></td><td><b>Dry</b></td><td class="n">less than 0.1</td><td>Nothing</td></tr>
+  <tr><td><span class="sw p1"></span></td><td><b>Light rain</b></td><td class="n">0.1 – 1</td><td>Drizzle or light showers</td></tr>
+  <tr><td><span class="sw p2"></span></td><td><b>Moderate rain</b></td><td class="n">1 – 2.5</td><td>Proper rain, your jacket gets wet</td></tr>
+  <tr><td><span class="sw p3"></span></td><td><b>Heavy rain</b></td><td class="n">2.5 – 8</td><td>Puddles on the cycle path, soaked trousers</td></tr>
+  <tr><td><span class="sw p4"></span></td><td><b>Very heavy rain</b></td><td class="n">8 or more</td><td>Poor visibility, better to take shelter</td></tr>
+  <tr><td><span class="sw pnd"></span></td><td><b>No forecast data</b></td><td class="n">–</td><td>See <a href="#en-grey">grey stripes</a></td></tr>
+ </table>
+ <p>These thresholds are set from a cyclist's point of view: even "light" rain is noticeable on a bike. KNMI uses its own terms; for example, KNMI only calls a shower of more than 25 mm in an hour a "hoosbui" (cloudburst). That's why our top level is called "very heavy rain".</p>
+ <p class="muted">Colourblind? Rain is also shown with crosses: the denser and bolder the crosses, the harder it rains. Crosses on the map can be switched on in the settings.</p>
+
+ <h2 id="en-how">How does Natpakker work it out?</h2>
+ <ul>
+  <li>Your route is split into 100-metre pieces.</li>
+  <li>Using your speed, the app works out when you reach each piece.</li>
+  <li>For each piece it checks how hard it rains exactly there, at that moment.</li>
+  <li>It does this for leaving now and in 5, 10, 15 and 30 minutes. The driest option gets the "Best" label.</li>
+ </ul>
+ <p>Rides longer than half an hour get clock times under the bar, so you can see when you'll be where.</p>
+
+ <h2 id="en-src">Where does the forecast come from?</h2>
+ <ul>
+  <li><b>KNMI radar</b> (default): KNMI's radar forecast, in 5-minute steps per square kilometre, up to 2 hours ahead. It's refreshed every 5 minutes.</li>
+  <li><b>KNMI Harmonie</b> and <b>DWD ICON-D2</b>: weather models in 15-minute steps, via Open-Meteo. The app falls back to these if the radar is briefly unavailable.</li>
+ </ul>
+ <p>The bottom of the route screen shows which source was used and when the forecast was made.</p>
+
+ <h2 id="en-grey">What do grey stripes ("No forecast data") mean?</h2>
+ <p>There's no forecast for that part of your ride. Usually that's because you'd get there later than the forecast reaches: the radar looks 2 hours ahead. If you leave in 30 minutes on a long ride, or ride slowly, the last part can fall outside it. The verdict then only covers the part that does have a forecast.</p>
+
+ <h2 id="en-acc">How accurate is it?</h2>
+ <p>A radar forecast is most reliable for the first hour. After that it gets less certain: showers can form, grow or fade. The radar also works in 1 × 1 km squares, so a shower just next to your route may or may not count. Treat the verdict as a good estimate, not a guarantee.</p>
+
+ <h2 id="en-other">Other</h2>
+ <p><b>Offline?</b> Without a connection you see the last forecast that was fetched, with a note and the time. When you're back online it updates by itself.</p>
+ <p><b>Speeds.</b> Each route remembers its own speed. Pick a speed on the route screen, or set your own with "Custom".</p>
+ <p><b>Privacy.</b> No account, no ads, no tracking. Read the <a href="privacy.html#en">privacy statement</a>.</p>
+ <p class="muted">Question or idea? <a href="https://github.com/Stootachtig/natpakker/issues">github.com/Stootachtig/natpakker/issues</a></p>
+</section>
+</main>
+</body>
+</html>
