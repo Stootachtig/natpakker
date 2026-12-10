@@ -1,6 +1,6 @@
 {
   "packageId": "io.github.stootachtig.natpakker",
-  "host": "stootachtig.github.io",
+  "host": "natpakker.nl",
   "name": "Natpakker",
   "launcherName": "Natpakker",
   "display": "standalone",
@@ -12,9 +12,9 @@
   "navigationDividerColorDark": "#08111F",
   "backgroundColor": "#0B2545",
   "enableNotifications": false,
-  "startUrl": "/natpakker/?source=twa",
-  "iconUrl": "https://stootachtig.github.io/natpakker/icon-512.png",
-  "maskableIconUrl": "https://stootachtig.github.io/natpakker/icon-maskable-512.png",
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://natpakker.nl/icon-512.png",
+  "maskableIconUrl": "https://natpakker.nl/icon-maskable-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./natpakker-upload.jks",
@@ -24,7 +24,7 @@
   "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://stootachtig.github.io/natpakker/manifest.json",
+  "webManifestUrl": "https://natpakker.nl/manifest.json",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
@@ -33,7 +33,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://stootachtig.github.io/natpakker/",
+  "fullScopeUrl": "https://natpakker.nl/",
   "minSdkVersion": 24,
   "orientation": "default",
   "fingerprints": [],

@@ -22,8 +22,8 @@ plugins {
 
 def twaManifest = [
     applicationId: 'io.github.stootachtig.natpakker',
-    hostName: 'stootachtig.github.io', // The domain being opened in the TWA.
-    launchUrl: '/natpakker/?source=twa', // The start path for the TWA. Must be relative to the domain.
+    hostName: 'natpakker.nl', // The domain being opened in the TWA.
+    launchUrl: '/?source=twa', // The start path for the TWA. Must be relative to the domain.
     name: 'Natpakker', // The application name.
     launcherName: 'Natpakker', // The name shown on the Android Launcher.
     themeColor: '#0B2545', // The color used for the status bar.
@@ -76,12 +76,12 @@ android {
             // The URL the Web Manifest for the Progressive Web App that the TWA points to. This
             // is used by Chrome OS and Meta Quest to open the Web version of the PWA instead of
             // the TWA, as it will probably give a better user experience for non-mobile devices.
-            resValue "string", "webManifestUrl", 'https://stootachtig.github.io/natpakker/manifest.json'
+            resValue "string", "webManifestUrl", 'https://natpakker.nl/manifest.json'
         
 
         
             // This is used by Meta Quest.
-            resValue "string", "fullScopeUrl", 'https://stootachtig.github.io/natpakker/'
+            resValue "string", "fullScopeUrl", 'https://natpakker.nl/'
         
 
         

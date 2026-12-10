@@ -5,8 +5,8 @@ Paste these into the Play Console. Limits checked: name ≤ 30, short descriptio
 ## App details
 - **Package name:** io.github.stootachtig.natpakker (permanent once uploaded)
 - **Category:** Weather
-- **Website:** https://stootachtig.github.io/natpakker/
-- **Privacy policy:** https://stootachtig.github.io/natpakker/privacy.html
+- **Website:** https://natpakker.nl/
+- **Privacy policy:** https://natpakker.nl/privacy.html
 - **Contact email:** _(your email; Google requires one)_
 - **Free, no ads, no in-app purchases**
 
