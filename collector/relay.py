@@ -1,10 +1,11 @@
 """Natpakker radar relay.
 
 Keeps the radar fresh without depending on GitHub's (often late) 5-minute timer:
-- checks KNMI every minute for ~55 minutes and publishes each new nowcast to the `radar` branch,
-- then starts the next run itself (workflow_dispatch), so the chain continues,
-- only during cycling hours (05:00-23:00 Amsterdam time); outside them it collects once and stops.
-A 30-minute schedule in the workflow restarts the chain if it ever breaks.
+- checks KNMI every minute (05:00-23:00 Amsterdam time) or every 10 minutes (at night) for ~55 minutes,
+  and publishes each new nowcast to the `radar` branch,
+- then always starts the next run itself (workflow_dispatch), day and night, so the chain never depends
+  on GitHub's (unreliable) schedule. The 30-minute schedule in the workflow only restarts a broken chain,
+  and a daily 06:00 check restarts it as well.
 
 Env: KNMI_API_KEY, GITHUB_REPOSITORY, GH_TOKEN
 Optional (testing): RELAY_MINUTES, POLL_SECONDS, PUSH_URL, NO_DISPATCH=1
@@ -20,6 +21,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "")
 TOKEN = os.environ.get("GH_TOKEN", "")
 BUDGET = float(os.environ.get("RELAY_MINUTES", "55")) * 60
 POLL = float(os.environ.get("POLL_SECONDS", "60"))
+NIGHT_POLL = float(os.environ.get("NIGHT_POLL_SECONDS", "600"))
 PUSH_URL = os.environ.get("PUSH_URL") or f"https://x-access-token:{TOKEN}@github.com/{REPO}"
 
 
@@ -69,11 +71,11 @@ def run():
                 publish()
         except Exception as e:  # KNMI or GitHub hiccup: keep going, try again next minute
             print("attempt failed:", e, flush=True)
-        if not active_hours() or time.time() - start + POLL > BUDGET:
+        wait = POLL if active_hours() else NIGHT_POLL
+        if time.time() - start + wait > BUDGET:
             break
-        time.sleep(POLL)
-    if active_hours():
-        dispatch_next()
+        time.sleep(wait)
+    dispatch_next()
 
 
 if __name__ == "__main__":
