@@ -98,6 +98,9 @@ These are suggestions based on how the app works; the final answers are yours.
 **Data safety** (conservative reading of Google's rules):
 - The app sends the points of your routes (addresses you entered) to service providers to calculate routes and weather. Google counts that as *collected*, even though nothing is stored by us.
 - Data type: **Location → Precise location**: collected, **not shared** (service providers acting for the app don't count as sharing), **processed ephemerally**, **required** for the app to work, purpose **App functionality**.
-- No other data types (no personal info, no identifiers, no app activity, no analytics).
+- Anonymous visit counter (GoatCounter, since 11 Dec): counts page views without cookies or a lasting ID; stores only totals (page, browser/system, screen size, referrer, country from IP). Conservative answers:
+  - **App activity → App interactions**: collected, **not shared**, **not linked to the user**, **required** (users can't switch it off), purpose **Analytics**.
+  - **Location → Approximate location** (country from IP, not stored): add purpose **Analytics** to the entry above.
+- No other data types (no personal info, no identifiers, no financial data).
 - Data encrypted in transit: **yes** (all connections use HTTPS).
 - Data deletion: there is no account and nothing is stored on a server; all data lives on the device and is removed by deleting the app.
