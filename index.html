@@ -1139,14 +1139,14 @@ const PS=(()=>{const a=6378.137,b=6356.752,e=Math.sqrt(1-b*b/(a*a)),rad=Math.PI/
 let obs=null;
 async function loadObs(){if(!RADAR_BASE||DEMO) return null;
  try{const r=await fetch(RADAR_BASE+'obs.json',{cache:'no-cache'});if(r.ok) obs=await r.json()}catch(e){}return obs}
-function drizzleNear(c){ // nearest station within 25 km of the route that measures precipitation now
+function drizzleNear(c){ // nearest station within 30 km of the route that measures precipitation now
  if(!obs||!obs.stations||Date.now()-obs.t>40*6e4) return null;
  const d=cum(c),L=d[d.length-1],n=Math.max(2,Math.ceil(L)+1),pts=Array.from({length:n},(_,k)=>at(c,d,L*k/(n-1)));
  let best=null;
  for(const s of obs.stations){
   const ww=s.ww??-1,now=ww>=40&&ww<70,lastTen=(s.dr||0)>=60||(s.pr||0)>=60;if(!now&&!lastTen) continue;
   const km=Math.min(...pts.map(p=>hav(p,[s.la,s.lo])));
-  if(km<=25&&(!best||km<best.km)) best={n:s.n,km,kind:ww>=50&&ww<60||ww===20||ww===21?'dz':'pr'}}
+  if(km<=30&&(!best||km<best.km)) best={n:s.n,km,kind:ww>=50&&ww<60||ww===20||ww===21?'dz':'pr'}}
  return best}
 let radar=null;
 async function loadRadar(tmax){
