@@ -2,7 +2,8 @@
 
 Keeps the radar fresh without depending on GitHub's (often late) 5-minute timer:
 - checks KNMI every minute (05:00-23:00 Amsterdam time) or every 10 minutes (at night) for ~55 minutes,
-  and publishes each new nowcast to the `radar` branch,
+  and publishes each new nowcast to the `radar` branch, together with the latest KNMI station
+  measurements (obs.json, used to warn about drizzle the radar can't see),
 - then always starts the next run itself (workflow_dispatch), day and night, so the chain never depends
   on GitHub's (unreliable) schedule. The 30-minute schedule in the workflow only restarts a broken chain,
   and a daily 06:00 check restarts it as well.
@@ -15,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from collect_radar import main as collect  # noqa: E402
+from collect_obs import main as collect_obs  # noqa: E402
 
 OUT = "out"
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
@@ -37,6 +39,14 @@ def fetch_previous_meta():
             open(os.path.join(OUT, "meta.json"), "wb").write(r.read())
     except Exception:
         pass
+
+
+def refresh_obs():
+    """Station measurements (for drizzle the radar misses). Never blocks the radar."""
+    try:
+        collect_obs(OUT)
+    except Exception as e:
+        print("stations skipped:", e, flush=True)
 
 
 def publish():
@@ -68,6 +78,7 @@ def run():
     while True:
         try:
             if collect(OUT):
+                refresh_obs()  # checked only when there is new radar, so KNMI gets few extra requests
                 publish()
         except Exception as e:  # KNMI or GitHub hiccup: keep going, try again next minute
             print("attempt failed:", e, flush=True)

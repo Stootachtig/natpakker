@@ -972,6 +972,7 @@ a.btn{text-decoration:none}
 .wet li i{width:18px;border-radius:5px;flex:none}
 .bar{display:flex;gap:8px;margin-bottom:14px}
 .bar .btn{width:auto;flex:1}
+.dznote{margin:12px 0 0;padding:8px 10px;border-radius:10px;font-size:14px;background:light-dark(#e8f1fb,#13263a);color:light-dark(#1d3d5c,#cfe3f7)}.dznote b{font-size:15px}
 .offnote{margin:0 0 12px;padding:8px 10px;border-radius:10px;font-size:14px;background:light-dark(#fff4d6,#3a2c05);color:light-dark(#6b4500,#ffcf66)}
 .offpill{font-size:12px;font-weight:700;background:#ffb703;color:#1b1300;border-radius:10px;padding:2px 8px}
 .loading{display:flex;align-items:center;gap:10px;color:var(--mute)}
@@ -1034,7 +1035,7 @@ en:{demo:'Demo mode: the rain shown is made up',back:'Back',addRoute:'+ New rout
  retTitle:'{n} (return)',checking:'Checking the rain along your route…',tryAgain:'Try Refresh in a moment.',
  now:'Now',best:'Best',leaveNow:'Leave now',leaveAt:'Leave at {t}',arrive:'arrive {t}',mmOn:'about {mm} mm on you',
  start:'Start {t}',arr:'Arrive {t}',stripAria:'Rain along the route',rainFrom:'Rain from km {a} to {b}',heaviest:'Heaviest: {c} around km {k}',
- noRain:'No rain expected anywhere on your route at the moment you pass by.',beyond:'Part of this ride is beyond the forecast window (shown grey and striped).',
+ noRain:'No rain expected anywhere on your route at the moment you pass by.',dzH:'Chance of drizzle',dzDz:'Weather station {s} is measuring drizzle right now. The radar can’t see drizzle this fine.',dzPr:'Weather station {s} is measuring light rain right now, which the radar doesn’t pick up.',beyond:'Part of this ride is beyond the forecast window (shown grey and striped).',
  viaRadar:'KNMI radar forecast · issued {t}',fallback:'Radar not available right now, so this uses the {m} model.',demoRain:'Demo rain',via:'{m} forecast via Open-Meteo · updated {t}'},
 nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Nieuwe route',speed:'Mijn fietssnelheid',speeds:'Mijn snelheden',speedsSub:'Snelkeuzes op het routescherm. Nieuwe routes beginnen met de bovenste.',addPreset:'+ Snelheid toevoegen',presetName:'Naam',icon:'Ander icoon',pickIcon:'Kies een icoon',custom:'Eigen',customSpeed:'Eigen snelheid voor deze route',usedBy:'Gebruikt door: {r}. Wijzigingen gelden daar ook.',delSure:'“{n}” verwijderen?',delUsed:'{r} houdt {k} km/u als eigen snelheid.',cancel:'Annuleren',lastOne:'Houd minstens één snelheid.',newPreset:'Nieuw',slower:'Langzamer',faster:'Sneller',kmh:'km/u',
  src:'Regenverwachting van',srcSub:'KNMI-radar: stappen van 5 minuten, het scherpst voor de komende 2 uur. De weermodellen rekenen in stappen van 15 minuten.',cb:'Kruisjes op de kaart',cbSub:'Markeert natte stukken van de route met ×, handig bij kleurenblindheid',ex:'Exacte modus',exSub:'Toon de verwachte millimeters regen in plaats van Droog / Spatjes / Nat',mmOn2:'{mm} op je',
@@ -1048,7 +1049,7 @@ nl:{demo:'Demomodus: de getoonde regen is verzonnen',back:'Terug',addRoute:'+ Ni
  retTitle:'{n} (terug)',checking:'Regen langs je route bekijken…',tryAgain:'Probeer zo meteen opnieuw.',
  now:'Nu',best:'Beste',leaveNow:'Vertrek nu',leaveAt:'Vertrek om {t}',arrive:'aankomst {t}',mmOn:'ongeveer {mm} mm op je',
  start:'Vertrek {t}',arr:'Aankomst {t}',stripAria:'Regen langs de route',rainFrom:'Regen van km {a} tot {b}',heaviest:'Zwaarst: {c} rond km {k}',
- noRain:'Nergens regen op je route op het moment dat je er langskomt.',beyond:'Een deel van deze rit valt buiten de verwachting (grijs gestreept).',
+ noRain:'Nergens regen op je route op het moment dat je er langskomt.',dzH:'Kans op motregen',dzDz:'Weerstation {s} meet nu motregen. Zulke fijne druppels ziet de radar niet.',dzPr:'Weerstation {s} meet nu lichte neerslag die de radar niet oppikt.',beyond:'Een deel van deze rit valt buiten de verwachting (grijs gestreept).',
  viaRadar:'KNMI-radarverwachting · uitgegeven {t}',fallback:'Radar is nu niet beschikbaar, daarom het {m}-model.',demoRain:'Demoregen',via:'{m}-verwachting via Open-Meteo · bijgewerkt {t}'}};
 let lang;
 const T=(k,v={})=>(TX[lang][k]??TX.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
@@ -1134,6 +1135,19 @@ const PS=(()=>{const a=6378.137,b=6356.752,e=Math.sqrt(1-b*b/(a*a)),rad=Math.PI/
  const t=p=>Math.tan(Math.PI/4-p/2)/Math.pow((1-e*Math.sin(p))/(1+e*Math.sin(p)),e/2);
  const pc=60*rad,mc=Math.cos(pc)/Math.sqrt(1-e*e*Math.sin(pc)**2),tc=t(pc);
  return (lat,lon)=>{const r=a*mc*t(lat*rad)/tc,l=lon*rad;return [r*Math.sin(l),-r*Math.cos(l)]}})();
+// KNMI station measurements: catches drizzle from low clouds that the radar can't see
+let obs=null;
+async function loadObs(){if(!RADAR_BASE||DEMO) return null;
+ try{const r=await fetch(RADAR_BASE+'obs.json',{cache:'no-cache'});if(r.ok) obs=await r.json()}catch(e){}return obs}
+function drizzleNear(c){ // nearest station within 25 km of the route that measures precipitation now
+ if(!obs||!obs.stations||Date.now()-obs.t>40*6e4) return null;
+ const d=cum(c),L=d[d.length-1],n=Math.max(2,Math.ceil(L)+1),pts=Array.from({length:n},(_,k)=>at(c,d,L*k/(n-1)));
+ let best=null;
+ for(const s of obs.stations){
+  const ww=s.ww??-1,now=ww>=40&&ww<70,lastTen=(s.dr||0)>=60||(s.pr||0)>=60;if(!now&&!lastTen) continue;
+  const km=Math.min(...pts.map(p=>hav(p,[s.la,s.lo])));
+  if(km<=25&&(!best||km<best.km)) best={n:s.n,km,kind:ww>=50&&ww<60||ww===20||ww===21?'dz':'pr'}}
+ return best}
 let radar=null;
 async function loadRadar(tmax){
  const mr=await fetch(RADAR_BASE+'meta.json',{cache:'no-cache'});if(!mr.ok) throw new Error('radar meta');
@@ -1467,19 +1481,19 @@ async function loadWx(){
  $('#rMeta').textContent=`${fmtKm(L)} km · ${T('minAt',{m:Math.round(L/speed*60),s:speed})}`;
  if(key!==wxKey){$('#vCard').innerHTML='<div class="loading"><span class="spin"></span>'+T('checking')+'</div>';$('#deps').innerHTML='';
   try{
-   let ok=false;
+   const obsP=loadObs();let ok=false;
    if(model==='radar'&&!DEMO){try{await loadRadar(Date.now()+(30+L/speed*60+5)*6e4);
     wx={rate:(km,ll,t)=>radarRate(ll,t),at:radar.meta.issued,src:'radar',offline:radar.meta.offline};ok=true}catch(e){console.warn('radar fallback',e)}}
    if(!ok){const data=await weather(pts),fb=model==='radar'&&!DEMO;
     wx={rate:(km,ll,t)=>rateAt(data[Math.min(pts.length-1,Math.round(km/sp))],t),at:data.offline||Date.now(),src:fb?'knmi_seamless':model,fallback:fb,offline:data.offline}}
-   wxKey=wx.offline?'':key}catch(e){$('#vCard').innerHTML=`<p class="err">${esc(e.message)}${navigator.onLine?' '+T('tryAgain'):''}</p>`;return}}
+   await obsP;wxKey=wx.offline?'':key}catch(e){$('#vCard').innerHTML=`<p class="err">${esc(e.message)}${navigator.onLine?' '+T('tryAgain'):''}</p>`;return}}
  renderRoute();
 }
 function renderEnds(){const st=reversed?cur.stops.slice().reverse():cur.stops,n=st.length,f=st[0],l=st[n-1];
  $('#rEnds').innerHTML=`<li><span class="pin s">A</span><span><small>${T('startLbl')}</small>${esc(f&&f.label||T('pinPlace'))}</span></li>
   <li><span class="pin e">${LET(n-1)}</span><span><small>${T('endLbl')}</small>${esc(l&&l.label||T('pinPlace'))}</span></li>`}
 function renderRoute(){
- const c=coordsNow(),now=Date.now();renderEnds();
+ const c=coordsNow(),now=Date.now();let dz=null;renderEnds();
  const all=OFFS.map(o=>{const a=analyse(c,now+o*6e4);a.v=verdict(a);a.o=o;return a});
  const known=all.filter(a=>a.v.k>=0),best=known.length?known.reduce((b,a)=>a.total<b.total-1e-6?a:b,known[0]):all[0];
  const showBest=known.some(a=>a.v.k>0)&&best.v.k>=0&&best.v.k<all[0].v.k;
@@ -1501,6 +1515,7 @@ function renderRoute(){
   <div class="ends"><span>${T('start',{t:hhmm(now+a.o*6e4)})}</span><span>${fmtKm(a.L)} km</span><span>${T('arr',{t:hhmm(a.arr)})}</span></div>
   ${wetRuns.length?`<ul class="wet">${wetRuns.map(r=>`<li><i class="p${r.k}"></i><span><b>${T('rainFrom',{a:fmtKm(r.a.km),b:fmtKm(Math.min(a.L,r.b.km+.1))})}</b> · ${hhmm(r.a.t)}–${hhmm(r.b.t)}<br><span class="muted">${T('heaviest',{c:T('c'+r.k).toLowerCase(),k:fmtKm(r.pk.km)})}</span></span></li>`).join('')}</ul>`
    :`<p class="muted" style="margin:10px 0 0">${T('noRain')}</p>`}
+  ${a.v.k===0&&!wx.offline&&(dz=drizzleNear(c))?`<p class="dznote"><b>🌫️ ${T('dzH')}</b><br>${esc(T(dz.kind==='dz'?'dzDz':'dzPr',{s:dz.n}))}</p>`:''}
   ${a.miss?`<p class="muted">${T('beyond')}</p>`:''}
   <div class="legend">${CL.map((x,k)=>`<span><i class="p${k}"></i>${T('c'+k)}</span>`).join('')}${a.miss?`<span><i class="pnd"></i>${T('cND')}</span>`:''}</div>
   <a class="faqlink" href="faq.html#${lang}">${T('faqLink')}</a>`;

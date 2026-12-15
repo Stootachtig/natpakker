@@ -46,7 +46,7 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 
 <section id="nl">
  <h1>Vragen &amp; uitleg</h1>
- <div class="toc"><a href="#nl-oordeel">Het oordeel</a><a href="#nl-niveaus">Regenniveaus</a><a href="#nl-reken">Hoe rekent het?</a><a href="#nl-bron">Bronnen</a><a href="#nl-grijs">Grijs gestreept</a><a href="#nl-nauw">Nauwkeurigheid</a><a href="#nl-overig">Overig</a><a href="#nl-contact">Contact</a></div>
+ <div class="toc"><a href="#nl-oordeel">Het oordeel</a><a href="#nl-niveaus">Regenniveaus</a><a href="#nl-reken">Hoe rekent het?</a><a href="#nl-bron">Bronnen</a><a href="#nl-grijs">Grijs gestreept</a><a href="#nl-nauw">Nauwkeurigheid</a><a href="#nl-motregen">Motregen</a><a href="#nl-overig">Overig</a><a href="#nl-contact">Contact</a></div>
 
  <h2 id="nl-oordeel">Wat betekenen Droog, Spatjes, Nat en Natpak!?</h2>
  <p>Het oordeel gaat over hoeveel regen er tijdens je rit op je valt, opgeteld over de hele route.</p>
@@ -86,6 +86,7 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
  <h2 id="nl-bron">Waar komt de verwachting vandaan?</h2>
  <ul>
   <li><b>KNMI-radar</b> (standaard): de radarverwachting van het KNMI, per 5 minuten en per vierkante kilometer, tot 2 uur vooruit. Die wordt elke 5 minuten vernieuwd.</li>
+  <li><b>KNMI-weerstations</b>: metingen van de afgelopen 10 minuten, om <a href="#nl-motregen">motregen</a> op te merken die de radar mist.</li>
   <li><b>KNMI Harmonie</b> en <b>DWD ICON-D2</b>: weermodellen in stappen van 15 minuten, via Open-Meteo. De app valt hierop terug als de radar even niet beschikbaar is.</li>
  </ul>
  <p>Onderaan het routescherm staat welke bron is gebruikt en hoe laat de verwachting is gemaakt.</p>
@@ -95,6 +96,9 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 
  <h2 id="nl-nauw">Hoe nauwkeurig is het?</h2>
  <p>Een radarverwachting is het betrouwbaarst voor het eerste uur. Daarna wordt het minder zeker: buien kunnen ontstaan, groeien of verdwijnen. Ook werkt de radar met vakjes van 1 bij 1 km, dus een bui die net naast je route valt kan meetellen, of net niet. Gebruik het oordeel als goede inschatting, niet als garantie.</p>
+
+ <h2 id="nl-motregen">Ik voel regen, maar de app zegt droog. Hoe kan dat?</h2>
+ <p>Dan is het waarschijnlijk motregen. Die komt uit heel lage wolken en bestaat uit zulke fijne druppels dat de radar ze niet ziet. Natpakker kijkt daarom ook naar de weerstations van het KNMI. Meet een station binnen 25 km van je route nu motregen of lichte neerslag, terwijl de radar niets ziet, dan zie je onder het oordeel <b>🌫️ Kans op motregen</b>. Het oordeel blijft Droog: het gaat om heel weinig water, en het station zegt niet precies waar op je route het valt.</p>
 
  <h2 id="nl-overig">Overig</h2>
  <p><b>Offline?</b> Zonder verbinding zie je de laatst opgehaalde verwachting, met een melding en het tijdstip. Zodra je weer online bent, werkt hij zichzelf bij.</p>
@@ -108,7 +112,7 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 
 <section id="en" lang="en">
  <h1>Questions &amp; explanation</h1>
- <div class="toc"><a href="#en-verdict">The verdict</a><a href="#en-levels">Rain levels</a><a href="#en-how">How it works</a><a href="#en-src">Sources</a><a href="#en-grey">Grey stripes</a><a href="#en-acc">Accuracy</a><a href="#en-other">Other</a><a href="#en-contact">Contact</a></div>
+ <div class="toc"><a href="#en-verdict">The verdict</a><a href="#en-levels">Rain levels</a><a href="#en-how">How it works</a><a href="#en-src">Sources</a><a href="#en-grey">Grey stripes</a><a href="#en-acc">Accuracy</a><a href="#en-drizzle">Drizzle</a><a href="#en-other">Other</a><a href="#en-contact">Contact</a></div>
 
  <h2 id="en-verdict">What do Dry, Drops, Wet and Natpak! mean?</h2>
  <p>The verdict is about how much rain falls on you during the ride, added up over the whole route.</p>
@@ -148,6 +152,7 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
  <h2 id="en-src">Where does the forecast come from?</h2>
  <ul>
   <li><b>KNMI radar</b> (default): KNMI's radar forecast, in 5-minute steps per square kilometre, up to 2 hours ahead. It's refreshed every 5 minutes.</li>
+  <li><b>KNMI weather stations</b>: measurements from the last 10 minutes, to spot <a href="#en-drizzle">drizzle</a> the radar misses.</li>
   <li><b>KNMI Harmonie</b> and <b>DWD ICON-D2</b>: weather models in 15-minute steps, via Open-Meteo. The app falls back to these if the radar is briefly unavailable.</li>
  </ul>
  <p>The bottom of the route screen shows which source was used and when the forecast was made.</p>
@@ -157,6 +162,9 @@ td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 
  <h2 id="en-acc">How accurate is it?</h2>
  <p>A radar forecast is most reliable for the first hour. After that it gets less certain: showers can form, grow or fade. The radar also works in 1 × 1 km squares, so a shower just next to your route may or may not count. Treat the verdict as a good estimate, not a guarantee.</p>
+
+ <h2 id="en-drizzle">I can feel rain, but the app says dry. How come?</h2>
+ <p>It's probably drizzle. It falls from very low clouds, and the drops are so fine that the radar can't see them. That's why Natpakker also checks KNMI's weather stations. If a station within 25 km of your route is measuring drizzle or light rain right now while the radar sees nothing, you'll see <b>🌫️ Chance of drizzle</b> under the verdict. The verdict stays Dry: it's very little water, and the station can't tell exactly where on your route it's falling.</p>
 
  <h2 id="en-other">Other</h2>
  <p><b>Offline?</b> Without a connection you see the last forecast that was fetched, with a note and the time. When you're back online it updates by itself.</p>
